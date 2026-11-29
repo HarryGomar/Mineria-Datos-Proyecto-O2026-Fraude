@@ -39,6 +39,7 @@ así que el modelo congelado se mantiene.
 | Mapa de requisitos | [`docs/mapa_requisitos.md`](docs/mapa_requisitos.md) |
 | Protocolo congelado | [`docs/protocolo.md`](docs/protocolo.md) |
 | Ajuste de hiperparámetros (diseño registrado antes de correr y resultado) | [`docs/anexo_hiperparametros.md`](docs/anexo_hiperparametros.md) |
+| Auditoría temporal de las columnas de Vesta y versión 2 del modelo | [`docs/anexo_columnas_vesta.md`](docs/anexo_columnas_vesta.md) |
 
 La presentación HTML es un solo archivo: hay que descargarlo y abrirlo en el navegador. Las flechas avanzan,
 `N` muestra las notas, `O` la vista general y `F` la pantalla completa.
@@ -74,6 +75,7 @@ python scripts/06_variables.py        # anexo: búsqueda de variables con valida
 python scripts/07_anexo_prueba.py     # anexo: lectura posterior de la prueba
 python scripts/13_hiperparametros.py  # anexo: ajuste de hiperparámetros con validación temporal (días 1-120)
 python scripts/14_hiperparametros_prueba.py  # anexo: lectura posterior de la prueba con los hiperparámetros ajustados
+python scripts/15_auditoria_vesta.py  # anexo: ¿las columnas de Vesta usan información futura? (días 1-120)
 python scripts/05_presentacion.py --pdf
 python scripts/08_cuaderno.py         # cuaderno: CRISP-DM fase por fase; reentrena el modelo final y recalcula la prueba
 python scripts/09_reporte.py --pdf
