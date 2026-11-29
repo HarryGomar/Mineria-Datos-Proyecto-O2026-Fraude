@@ -38,6 +38,7 @@ así que el modelo congelado se mantiene.
 | Guion de la presentación (10–15 min) | [`presentacion/guion.md`](presentacion/guion.md) |
 | Mapa de requisitos | [`docs/mapa_requisitos.md`](docs/mapa_requisitos.md) |
 | Protocolo congelado | [`docs/protocolo.md`](docs/protocolo.md) |
+| Ajuste de hiperparámetros (diseño registrado antes de correr y resultado) | [`docs/anexo_hiperparametros.md`](docs/anexo_hiperparametros.md) |
 
 La presentación HTML es un solo archivo: hay que descargarlo y abrirlo en el navegador. Las flechas avanzan,
 `N` muestra las notas, `O` la vista general y `F` la pantalla completa.
@@ -60,7 +61,7 @@ presentacion/            presentación HTML y PDF, guion y marco (estilos, naveg
 Python 3.12.
 
 ```text
-pip install -e ".[entregables]"
+pip install -e ".[entregables,ajuste]"
 python scripts/00_descargar.py        # descarga OpenML 46858 (78 MB) y verifica la huella
 python scripts/01_exploracion.py      # días 1-120
 python scripts/01b_eda.py             # días 1-120: análisis exploratorio de la presentación
@@ -71,6 +72,8 @@ python scripts/04b_lecciones.py
 python scripts/04c_curvas_curso.py
 python scripts/06_variables.py        # anexo: búsqueda de variables con validación temporal
 python scripts/07_anexo_prueba.py     # anexo: lectura posterior de la prueba
+python scripts/13_hiperparametros.py  # anexo: ajuste de hiperparámetros con validación temporal (días 1-120)
+python scripts/14_hiperparametros_prueba.py  # anexo: lectura posterior de la prueba con los hiperparámetros ajustados
 python scripts/05_presentacion.py --pdf
 python scripts/08_cuaderno.py         # cuaderno: CRISP-DM fase por fase; reentrena el modelo final y recalcula la prueba
 python scripts/09_reporte.py --pdf
@@ -78,8 +81,8 @@ python scripts/09_reporte.py --pdf
 
 Los datos crudos y procesados no están en el repositorio. Por omisión van a `datos/crudos` y
 `datos/procesados`; otras rutas se indican con las variables `REVISAR_CRUDOS` y `REVISAR_PROCESADOS` o con un
-`config_local.json` (`{"crudos": "...", "procesados": "..."}`). Los scripts 02, 03 y 06 entrenan muchos modelos
-y son los más lentos. Las figuras de la presentación salen de los resultados guardados; el cuaderno y el reporte
+`config_local.json` (`{"crudos": "...", "procesados": "..."}`). Los scripts 02, 03, 06 y 13 entrenan muchos
+modelos y son los más lentos. Las figuras de la presentación salen de los resultados guardados; el cuaderno y el reporte
 reutilizan esas mismas figuras.
 
 `docs/protocolo.md` registra las huellas SHA-256 de `datos.py`, `politicas.py`, `evaluacion.py`, `03_prueba.py`
