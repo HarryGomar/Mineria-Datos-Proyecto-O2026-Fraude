@@ -448,6 +448,37 @@ pd.DataFrame({c: dv.loc[f"XGB|{c}", ["D1", "D2", "total"]] / 1e3 for c in ("F1",
 reconstruido (F3). F4 daría más, pero la descripción pública no dice en qué momento calcula Vesta sus columnas opacas:
 podrían usar información posterior al pago. Quedaron fuera antes de la prueba.
 
+**¿Las columnas de Vesta usan información futura? Auditoría posterior.** Con los días 1–120 y sin tocar la prueba
+(`scripts/15_auditoria_vesta.py`, `docs/anexo_columnas_vesta.md`), tres pruebas:
+
+- **Tarjeta nueva, sin etiquetas.** En el primer pago de una tarjeta dada de alta ese día, una columna calculada con el
+  pasado no puede saber cuántos pagos hará el cliente después.
+- **Relojes de las D, sin etiquetas.** Una D que cuenta días desde un evento pasado avanza con el calendario, sigue a la
+  brecha con el pago anterior y no existe en el primer pago de una tarjeta nueva.
+- **Separación, con etiquetas.** Una columna que separa el fraude casi perfecto por sí sola es el síntoma de fuga del
+  curso."""),
+    C(r"""AV = leer("auditoria_vesta.json")
+print(f"{AV['tarjetas_nuevas']['primeros_pagos']:,} primeros pagos de tarjetas nuevas, días 1–120. Referencias del presente, "
+      "correlación con los pagos futuros: " + ", ".join(f"{k} {v['rho_futuros']:+.3f}" for k, v in AV["referencias"].items()))
+pd.DataFrame(AV["resumen"]).T[["columnas", "rho_futuros_mediana", "rho_futuros_max", "rho_futuros_max_col", "auc_mediana", "auc_max",
+                               "auc_max_col"]].rename(columns={"rho_futuros_mediana": "|correlación| con pagos futuros: mediana",
+                                                             "rho_futuros_max": "máxima", "rho_futuros_max_col": "columna",
+                                                             "auc_mediana": "AUC de la columna sola: mediana", "auc_max": "máximo",
+                                                             "auc_max_col": "columna "}).round(3)"""),
+    C(r"""fmt = lambda v, f="{:.2f}": "—" if v is None else f.format(v)  # noqa: E731
+cv = AV["columnas"]
+pd.DataFrame({c: {"con dato": fmt(cv[c]["con_dato"], "{:.0%}"), "con dato en el primer pago de tarjeta nueva": fmt(cv[c]["con_dato_tarjeta_nueva"], "{:.0%}"),
+                  "avanza con el calendario": fmt(cv[c]["avanza_con_reloj"], "{:.0%}"), "correlación: brecha hacia atrás": fmt(cv[c]["rho_atras"]),
+                  "brecha hacia adelante": fmt(cv[c]["rho_adelante"]), "hora del día": fmt(cv[c]["rho_hora"])}
+              for c in [f"D{i}" for i in range(2, 16)]}).T"""),
+    C(r"""bloques = {**{b: (dv.loc["XGB|F3", b], dv.loc["XGB|F4", b]) for b in ("D1", "D2")}, **{y: (R[y]["usd"]["XGB|F3"], R[y]["usd"]["XGB|F4"]) for y in P}}
+pd.DataFrame({b: {"F3 (mil USD)": mil(a), "F4 (mil USD)": mil(c), "cambio": pc(c / a - 1)} for b, (a, c) in bloques.items()}).T"""),
+    M(r"""Ninguna C ni V predice la actividad futura del cliente: la hora del día, un dato del presente, se relaciona más con
+ella. La única D por encima es D9, que es la hora del día. Las D se comportan como relojes del pasado, y ninguna columna
+separa el fraude sola. Con ellas, el mismo XGBoost lleva más dinero en los cuatro bloques. La auditoría no prueba que
+Vesta las calcule en tiempo real y ningún bloque es nuevo para F4: son la **versión 2 recomendada**, a confirmar con
+Vesta y en el piloto. El modelo oficial sigue siendo F3.
+
 **Importancia por permutación en dólares (D2).** Cuánto dinero se pierde al barajar cada grupo de variables."""),
     C(r"""dg = S["diagnosticos_D2"]
 (pd.Series(dg["importancia_usd"]) / 1e3).round(1).sort_values(ascending=False).rename("mil USD que se pierden al barajar").to_frame()"""),
@@ -568,7 +599,8 @@ pd.Series({"Pagos en el archivo": f"{meta.num_rows:,}",
            "Dinero en desarrollo si se agregaran (F4 contra F3)": pc(f4 / f3 - 1)}).to_frame("valor")"""),
     M(r"""Las columnas opacas subirían el dinero en desarrollo, pero si alguna se calcula con información posterior al pago, ese
 dinero no existiría en operación. Agregarlas ahora, después de ver la prueba, además invalidaría la evaluación: es una
-mejora para probar en el piloto, con días nuevos y después de preguntarle a Vesta cuándo se calculan.
+mejora para probar en el piloto, con días nuevos y después de preguntarle a Vesta cuándo se calculan. La auditoría de
+3.3 no encontró información futura en ellas.
 
 **El modelo final, entrenado aquí.** El mismo código de la prueba entrena XGBoost con F3 sobre los días 1–90 y arma
 la cola de P1 (días 121–151), junto con la mejor regla. Los resultados oficiales de la prueba, con sus intervalos, son
@@ -593,9 +625,10 @@ print(f"Ventaja del modelo sobre la regla en P1: {pc(ventaja_aqui)}")
 pd.DataFrame(aqui).T"""),
     M(r"""### 4.3 Optimización de hiperparámetros
 
-Los hiperparámetros se eligen **por dólares en desarrollo**, no por AUC ni por pérdida logarítmica. Tres decisiones:
-la regularización de la logística, el número de árboles de XGBoost (con parada temprana) y su profundidad (rejilla
-con validación cruzada temporal).
+Los hiperparámetros se eligen **por dólares en desarrollo**, no por AUC ni por pérdida logarítmica. Tres pasos: la
+regularización de la logística, que se eligió en el torneo; la rejilla de XGBoost del anexo de variables; y la búsqueda
+bayesiana de XGBoost con F3, del bosque y de la red (anexo de hiperparámetros), que se hizo después de la prueba con un
+diseño registrado antes de correr.
 
 **Regularización de la logística (C).**"""),
     C(r"""rg = pd.DataFrame(L["regularizacion"])
@@ -603,9 +636,10 @@ rg.assign(usd=(rg["usd"] / 1e3).round(1)).pivot(index="C", columns="conjunto", v
     C(r"""fig("regularizacion")"""),
     M(r"""C = 0.003 da más dinero aunque no tenga el AUC más alto: el criterio de selección es el dinero.
 
-**XGBoost: rejilla de profundidad con parada temprana.** Cuatro combinaciones, cada una con parada temprana (hasta 4,000
-árboles; se detiene tras 150 sin mejorar en 10 días de validación), medidas en las tres ventanas de la búsqueda de 3.3.
-Se adopta solo si supera a los hiperparámetros del protocolo por 1% y en dos de tres ventanas."""),
+**XGBoost: rejilla de profundidad con parada temprana (anexo de variables).** Cuatro combinaciones, cada una con parada
+temprana (hasta 4,000 árboles; se detiene tras 150 sin mejorar en 10 días de validación), medidas en las tres ventanas
+de la búsqueda de 3.3 con F3 **más las variables nuevas que eligió esa búsqueda**. Se adopta solo si supera a los
+hiperparámetros del protocolo por 1% y en dos de tres ventanas."""),
     C(r"""rj = pd.DataFrame([{**r["params"], "mil USD (3 ventanas)": mil(r["total_usd"]), "AUC": round(r["auc"], 3),
                     "árboles elegidos por ventana": " / ".join(str(v) for v in r["arboles"].values())} for r in VA["rejilla"]])
 hpx = VA["hiperparametros"]
@@ -616,9 +650,84 @@ rj"""),
 ap = VA["aprendizaje"]
 print(f"Ventana {ap['ventana']}: la pérdida de validación deja de bajar cerca del árbol {ap['mejor_iteracion']}; "
       f"el protocolo usa {ap['arboles_protocolo']} árboles con tasa de aprendizaje {ap['learning_rate']}.")"""),
-    M(r"""Ninguna combinación de la rejilla supera a la del protocolo (600 árboles de profundidad 8), y la parada temprana
-llega a un número de árboles parecido: el modelo congelado ya estaba cerca del óptimo. El cupo de 60 no es un
-hiperparámetro: lo fija el negocio. La sección 5.2 mide la ventaja con 30 y 120 revisiones."""),
+    M(r"""Ninguna combinación de esa rejilla supera a la del protocolo, pero se corrió con variables distintas de las del
+modelo final: no dice si XGBoost con F3 estaba cerca de su óptimo. El cupo de 60 no es un hiperparámetro: lo fija el
+negocio (la sección 5.2 mide la ventaja con 30 y 120 revisiones).
+
+**XGBoost con F3: búsqueda bayesiana con Optuna (anexo de hiperparámetros).** El modelo final nunca se había ajustado.
+Después de la prueba, con un diseño registrado en git antes de correr (`docs/anexo_hiperparametros.md`), Optuna
+(muestreador TPE, el del capítulo de árboles) probó 60 combinaciones de seis hiperparámetros en las mismas tres
+ventanas de 3.3 y podó las que iban por debajo de la mediana. El número de árboles se elige **por dólares**: cada
+combinación entrena una vez y se mide en diez cortes. Todo se compara contra el protocolo entrenado en la misma máquina,
+porque los dólares cambian con la plataforma."""),
+    C(r"""HP = leer("hiperparametros.json")
+hx = HP["xgb"]
+comp = [c for c in hx["combinaciones"] if c["estado"] == "COMPLETE"]
+n_mejor = max(comp, key=lambda c: c["usd"])["numero"]
+print(f"Corrido en {HP['plataforma']} con {HP['hilos']} hilos, xgboost {HP['versiones']['xgboost']}, optuna {HP['versiones']['optuna']}.")
+print(f"Protocolo entrenado ahí: {mil(HP['protocolo']['usd'])} mil USD en las tres ventanas. Con sus parámetros, el mejor corte por "
+      f"dólares es de {HP['protocolo']['arboles_elegidos_por_dolares']} árboles (el protocolo usa {HP['protocolo']['arboles']}).")
+print(f"Mejor combinación (la {n_mejor}): {mil(hx['mejor']['usd'])} mil USD, {pc(hx['ganancia'])} contra el protocolo, mejora en "
+      f"{hx['suben']} de 3 ventanas → {'pasa' if hx['adopta'] else 'no pasa'} la regla de adopción. "
+      f"Podadas: {hx['podadas']} de {len(hx['combinaciones'])}.")
+pd.DataFrame([{"combinación": str(c["numero"]), **{k: round(v, 3) for k, v in c["params"].items()}, "árboles": c["arboles"],
+               "mil USD (3 ventanas)": mil(c["usd"])} for c in sorted(comp, key=lambda c: -c["usd"])[:6]]
+             + [{"combinación": "protocolo", **HP["protocolo"]["params"], "árboles": HP["protocolo"]["arboles"],
+                 "mil USD (3 ventanas)": mil(HP["protocolo"]["usd"])}]).set_index("combinación")"""),
+    C(r"""f, ax = plt.subplots(1, 2, figsize=(12, 3.6))
+ax[0].scatter([c["numero"] for c in comp], [c["usd"] / 1e3 for c in comp], s=16, color=GRIS, label="combinación completa")
+ax[0].step([c["numero"] for c in comp], np.maximum.accumulate([c["usd"] / 1e3 for c in comp]), where="post", color=AZUL,
+           label="mejor hasta ahí")
+ax[0].axhline(HP["protocolo"]["usd"] / 1e3, color=NARANJA, ls="--", lw=1.2, label="protocolo")
+ax[0].set(xlabel="combinación", ylabel="mil USD en las tres ventanas", title="Búsqueda bayesiana de XGBoost con F3")
+for c, color, nombre in ((hx["combinaciones"][0], NARANJA, "parámetros del protocolo"),
+                         (next(c for c in comp if c["numero"] == n_mejor), AZUL, "mejor combinación")):
+    ax[1].plot(c["curva"]["cortes"], np.array(c["curva"]["usd"]) / 1e3, marker="o", ms=3, color=color, label=nombre)
+ax[1].set(xlabel="árboles", ylabel="mil USD en las tres ventanas", title="El número de árboles se elige por dólares")
+for a in ax:
+    a.legend(frameon=False, fontsize=8)
+plt.tight_layout()
+plt.show()"""),
+    M(r"""**Bosque aleatorio y red.** En el torneo compitieron con valores fijos. Aquí se ajustan con rejillas pequeñas en
+las mismas ventanas, para saber si el orden del torneo cambia cuando todos los modelos se ajustan."""),
+    C(r"""print("Bosque aleatorio, mil USD en las tres ventanas (300 árboles; el protocolo usa hojas de 5 y 30% de las variables):")
+display(pd.DataFrame([{**f["params"], "usd": mil(f["usd"])} for f in HP["bosque"]["rejilla"]])
+        .pivot(index="min_samples_leaf", columns="max_features", values="usd")
+        .rename_axis(index="pagos mínimos por hoja", columns="parte de las variables por corte"))
+pd.DataFrame([{"red": "protocolo" if i == 0 else "", "capas": "×".join(map(str, f["params"]["hidden_layer_sizes"])),
+               "alpha": f["params"]["alpha"], "épocas máximas": f["params"]["max_iter"], "mil USD (3 ventanas)": mil(f["usd"])}
+              for i, f in enumerate([HP["red"]["protocolo"]] + HP["red"]["rejilla"])])"""),
+    M(r"""**Confirmación en los días 106–120**, que la búsqueda no usó (entrenamiento con los días 1–75). Bootstrap pareado
+de 1,000 réplicas que remuestrean días. El ajuste de XGBoost se declara confirmado si su ventaja sobre el protocolo es
+positiva y el límite inferior del IC 95% es mayor que cero."""),
+    C(r"""hc = HP["confirmacion"]
+display(pd.DataFrame({"mil USD": {n: mil(u) for n, u in hc["usd"].items()}, "AUC": {n: round(a, 3) for n, a in hc["auc"].items()}}))
+print("Confirmado" if hc["confirmado"] else "No confirmado")
+pd.DataFrame([{"contraste": k, "ventaja": pc(v["rel"]), "IC 95%": ic(v["rel_ic95"]), "días que gana (de 15)": v["dias_gana"]}
+              for k, v in hc["contrastes"].items()]).set_index("contraste")"""),
+    M(r"""**Lectura posterior de la prueba**, una sola vez y sin cambiar nada (`scripts/14_hiperparametros_prueba.py`). No es
+confirmatoria, porque la prueba ya se había abierto. El protocolo se vuelve a entrenar en la misma máquina para comparar;
+también se muestra la cifra publicada."""),
+    C(r"""HPP = leer("hiperparametros_prueba.json")
+filas = {}
+for y in P:
+    r, c = HPP[y], HPP[y]["contrastes"]
+    filas[y] = {"publicado (mil USD)": mil(r["publicado"]["XGB"]), "protocolo aquí": mil(r["usd"]["XGB protocolo"]),
+                "ajustado": mil(r["usd"]["XGB ajustado"]),
+                "ajustado vs protocolo": pc(c["XGB ajustado vs XGB protocolo"]["rel"]),
+                "IC 95%": ic(c["XGB ajustado vs XGB protocolo"]["rel_ic95"]),
+                "ajustado vs regla": pc(c["XGB ajustado vs Regla"]["rel"]), "ajustado vs logística": pc(c["XGB ajustado vs Logística"]["rel"]),
+                "bosque ajustado vs XGB ajustado": pc(c["Bosque ajustado vs XGB ajustado"]["rel"])}
+pd.DataFrame(filas).T"""),
+    C(r"""cx = hc["contrastes"]["XGB ajustado vs XGB protocolo"]
+px = {y: HPP[y]["contrastes"]["XGB ajustado vs XGB protocolo"] for y in P}
+sostiene = all(px[y]["rel_ic95"][0] > 0 for y in P)
+Markdown(f'''**Conclusión.** El ajuste de XGBoost con F3 sube {pc(hx["ganancia"])} en la búsqueda y {pc(cx["rel"])} en los 15 días de
+confirmación (IC {ic(cx["rel_ic95"])}). En la lectura posterior de la prueba: {pc(px["P1"]["rel"])} en P1 (IC {ic(px["P1"]["rel_ic95"])}) y
+{pc(px["P2"]["rel"])} en P2 (IC {ic(px["P2"]["rel_ic95"])}). ''' + ("El ajuste se sostiene en la prueba y queda como versión recomendada."
+if sostiene else '''La lectura de la prueba no es confirmatoria, pero tiene cuatro veces más días que la confirmación y no muestra
+ganancia: **los hiperparámetros del protocolo se quedan**. El bosque y la red ajustados tampoco superan a XGBoost, así que el
+orden del torneo no cambia. La mejora del modelo está en las variables: las columnas de Vesta auditadas en 3.3.'''))"""),
 ]
 
 EVALUACION = [
@@ -1007,6 +1116,7 @@ se cumplen en los dos meses.
 - Con un cupo fijo, la pregunta es de orden, no de clasificación: ordenar por probabilidad × monto vale más que mejorar el AUC.
 - De las variables nuevas, la que más dinero agrega es el historial del cliente reconstruido (tarjeta + dirección + fecha de alta).
 - Una mejora que solo aparece en las ventanas que la eligieron no es mejora: la confirmación en días nuevos la descartó.
+- Ajustar los hiperparámetros no movió el dinero en la prueba; las columnas de Vesta, auditadas sin información futura, suben 8–9%: la palanca son las variables.
 
 **Limitaciones**
 

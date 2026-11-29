@@ -22,7 +22,7 @@ P = ("P1", "P2")
 CHARLA = ("portada", "resumen", "decision", "matriz", "eda_matriz", "eda_clases", "deciles", "cliente", "calendario", "modelos",
           "hipotesis", "metricas", "ganancia", "espejismo", "beneficio", "despliegue", "cierre")
 ANEXO = ("crisp", "requisitos", "prueba", "intervalos", "robustez", "costo", "traza", "roc", "calibracion", "observado", "calidad",
-         "catalogo", "candados", "ablacion", "regularizacion", "importancia", "aprendizaje", "validacion", "pliegues")
+         "catalogo", "candados", "ablacion", "regularizacion", "importancia", "aprendizaje", "hiperparametros", "vesta", "validacion", "pliegues")
 FASE = ("1 · Comprensión del negocio", "2 · Comprensión de los datos", "3 · Preparación de los datos", "4 · Modelado",
         "5 · Evaluación", "6 · Despliegue")
 NOMBRE = {"XGB": "XGBoost", "ENS": "Ensamble XGBoost + bosque", "XGB_pond": "XGBoost ponderado por monto", "RF": "Bosque aleatorio",
@@ -442,7 +442,7 @@ def _construir():
         "El modelo supera a las reglas y a la logística; con el ensamble empata",
         f'<figure class="fill">{F["intervalos"]}</figure>',
         f"IC 95% con {ent(replicas)} réplicas pareadas que remuestrean días: las mismas para todas las políticas · Barras fijadas en el protocolo "
-        "antes de la prueba · Las columnas opacas darían más, pero no es posible fecharlas", FASE[4])
+        f"antes de la prueba · Las columnas opacas se excluyeron por diseño; la auditoría posterior no encontró información futura ({donde['vesta']})", FASE[4])
 
     # Robustez
     rb = {y: R[y]["robustez"] for y in P}
@@ -634,7 +634,7 @@ def _construir():
                '<p class="sub">Conjunto elegido: F3, con descriptivas, historial y cliente</p>'
                '<p>Mismo XGBoost y mismos hiperparámetros; solo cambia el conjunto de variables.</p>'
                '<div class="rule"><p><b>Columnas opacas C, D y V</b></p>'
-               f'<p>Agregarían {mil(capas[3] - capas[2])} mil USD, pero no se sabe en qué momento se calculan. Se excluyeron antes de la prueba.</p></div>'),
+               f'<p>Agregarían {mil(capas[3] - capas[2])} mil USD. Se excluyeron antes de la prueba porque no se sabía cuándo se calculan; la auditoría posterior no encontró información futura ({donde["vesta"]}).</p></div>'),
         f"Desarrollo: {d_desarrollo} sumados, 60 revisiones por día · Rombos: la logística con las mismas variables", FASE[2])
 
     # Regularización
@@ -680,6 +680,77 @@ def _construir():
                   '<p>La parada temprana elige el número de árboles con datos de entrenamiento, sin mirar la ventana que se evalúa.</p></div>')),
         f"Ventana interna {apz['ventana'][1:]} (días {va_u[0]}–{va_u[1]}) · Validación: últimos 10 días de su entrenamiento · "
         f"Tasa de aprendizaje {apz['learning_rate']} · Capítulo 7 del curso", FASE[3])
+
+    # Ajuste de hiperparámetros con validación temporal (anexo posterior a la prueba: docs/anexo_hiperparametros.md)
+    HP, HPP = _j("hiperparametros.json"), _j("hiperparametros_prueba.json")
+    hx, hb, hr, hc = HP["xgb"], HP["bosque"], HP["red"], HP["confirmacion"]
+    assert HPP["entrada"]["archivo"] == "hiperparametros.json", "la lectura de la prueba no corresponde a la búsqueda"
+    vh, ch = HP["diseno"]["ventanas"], HP["diseno"]["confirmacion"]
+    hc_x = hc["contrastes"]["XGB ajustado vs XGB protocolo"]
+    mp, bp, rp = hx["mejor"]["params"], hb["mejor"]["params"], hr["mejor"]["params"]
+    filas_h = (("XGBoost", f"profundidad {mp['max_depth']}, {pct(mp['colsample_bytree'], False)} de columnas, L2 = {mp['reg_lambda']:.0f}, "
+                f"{hx['mejor']['arboles']} árboles", "XGB ajustado", "XGB protocolo", hx["ganancia"]),
+               ("Bosque aleatorio", f"hojas de {bp['min_samples_leaf']} pagos, {pct(bp['max_features'], False)} de variables",
+                "Bosque ajustado", "Bosque protocolo", hb["mejor"]["usd"] / hb["protocolo"]["usd"] - 1),
+               ("Red neuronal", f"capas {'×'.join(map(str, rp['hidden_layer_sizes']))}, alpha {rp['alpha']:g}, hasta {rp['max_iter']} épocas",
+                "Red ajustada", "Red protocolo", hr["mejor"]["usd"] / hr["protocolo"]["usd"] - 1))
+    hpm = ('<table class="matrix compacta"><thead><tr><th scope="col">Ajustado contra el protocolo</th>'
+           f'<th scope="col">Búsqueda · días {vh["V1"][0]}–{vh["V3"][1]}</th><th scope="col">Confirmación · días {ch[0]}–{ch[1]}</th>'
+           '<th scope="col">Prueba P1</th><th scope="col">Prueba P2</th></tr></thead><tbody>'
+           + "".join(fila(t, sub, [g, hc["contrastes"][f"{a} vs {b}"]["rel"]] + [HPP[y]["contrastes"][f"{a} vs {b}"]["rel"] for y in P])
+                     for t, sub, a, b, g in filas_h)
+           + "</tbody></table>"
+           '<p class="matrix-key">Ventaja en dólares de fraude dentro de la cola de 60 · Cada modelo contra su versión del protocolo, '
+           'entrenados en la misma máquina · El tono crece con la ventaja</p>')
+    ph = [HPP[y]["contrastes"]["XGB ajustado vs XGB protocolo"] for y in P]
+    sube_prueba = all(c["rel_ic95"][0] > 0 for c in ph)
+    s["hiperparametros"] = ap(
+        (f"Con hiperparámetros ajustados, XGBoost sube {pct(hc_x['rel'])} en días nuevos" if hc["confirmado"] and sube_prueba
+         else "Ajustar los hiperparámetros sube en la confirmación, pero no en la prueba" if hc["confirmado"]
+         else "El ajuste de hiperparámetros no se confirma en días nuevos"),
+        f'<div class="split matrix-split fill"><div class="matrix-block">{hpm}</div><aside class="argument">'
+        f'<p class="sub">XGBoost ajustado contra el protocolo, en la prueba</p><p class="big">{pct(ph[0]["rel"], d=1)}</p>'
+        f'<p>en P1 y {pct(ph[1]["rel"], d=1)} en P2; en los {ch[1] - ch[0] + 1} días de confirmación, {pct(hc_x["rel"], d=1)} '
+        f'(IC {ic(hc_x["rel_ic95"])}).</p>'
+        + ('<div class="rule"><p><b>El ajuste es la versión recomendada</b></p><p>Para el siguiente reentrenamiento.</p></div>'
+           if sube_prueba else
+           '<div class="rule"><p><b>Los hiperparámetros del protocolo se quedan</b></p>'
+           f'<p>La mejora está en las variables: las columnas de Vesta ({donde["vesta"]}).</p></div>')
+        + '</aside></div>',
+        f"Diseño registrado en docs/anexo_hiperparametros.md antes de correr · Optuna (TPE), {len(hx['combinaciones'])} combinaciones · "
+        "La prueba ya se había abierto: su lectura no es confirmatoria", FASE[3])
+
+    # Columnas de Vesta: auditoría temporal (docs/anexo_columnas_vesta.md) y su rendimiento ya medido
+    AV = _j("auditoria_vesta.json")
+    rs, rf_ = AV["resumen"], AV["referencias"]
+    rho_cv = max(rs["C"]["rho_futuros_max"], rs["V"]["rho_futuros_max"])
+    auc_max = max(g_["auc_max"] for g_ in rs.values())
+    pasa = rho_cv < abs(rf_["hora del día (presente)"]["rho_futuros"]) and auc_max < .9
+    F3_, F4_ = FINAL, f"{FINAL.split('|')[0]}|F4"
+    bloques_v = [(f"Desarrollo {b}", f"días {S['bloques'][b]['inicio']}–{S['bloques'][b]['fin']}", dv[F3_][b], dv[F4_][b]) for b in ("D1", "D2")]
+    bloques_v += [(f"Prueba {y}", dias[y], usd[y][F3_], usd[y][F4_]) for y in P]
+    neutro = "rgba(238,242,246,1)"
+    vm = ('<table class="matrix compacta"><thead><tr><th scope="col">Mismo XGBoost</th><th scope="col">F3 · modelo actual</th>'
+          '<th scope="col">F4 · con columnas de Vesta</th><th scope="col">Cambio</th></tr></thead><tbody>'
+          + "".join(f'<tr><th scope="row">{t_}<small>{sub}</small></th><td style="--cell:{neutro}"><b>{mil(a)} mil</b></td>'
+                    f'<td style="--cell:{neutro}"><b>{mil(b)} mil</b></td><td style="--cell:{_tinte(b / a - 1, .3)}"><b>{pct(b / a - 1, d=1)}</b></td></tr>'
+                    for t_, sub, a, b in bloques_v)
+          + "</tbody></table>"
+          '<p class="matrix-key">Dólares de fraude en la cola de 60 · Cifras de la corrida congelada, donde F4 se midió como diagnóstico · '
+          'Ningún bloque es nuevo para F4</p>')
+    gan_prueba = [usd[y][F4_] / usd[y][F3_] - 1 for y in P]
+    s["vesta"] = ap(
+        (f"Las columnas de Vesta pasan la auditoría: +{min(gan_prueba) * 100:.0f}–{pct(max(gan_prueba), False)} en la prueba" if pasa
+         else "La auditoría de las columnas de Vesta encuentra señales de información futura"),
+        f'<div class="split matrix-split fill"><div class="matrix-block">{vm}</div><aside class="argument">'
+        f'<p class="sub">Auditoría sin la prueba, días 1–120</p><p class="big">{rho_cv:.2f}</p>'
+        f'<p>correlación máxima de una C o V con los pagos futuros del cliente, en el primer pago de '
+        f'{ent(AV["tarjetas_nuevas"]["primeros_pagos"])} tarjetas nuevas. La hora del día da '
+        f'{abs(rf_["hora del día (presente)"]["rho_futuros"]):.2f}.</p>'
+        f'<div class="rule"><p><b>Ninguna columna separa el fraude sola</b></p><p>AUC máximo de una columna: {auc_max:.3f}. '
+        'Las D avanzan como relojes del pasado.</p></div></aside></div>',
+        "Diseño y advertencias en docs/anexo_columnas_vesta.md · Versión 2 recomendada si Vesta confirma cuándo las calcula "
+        "y el piloto la sostiene", FASE[2])
 
     # Validación cruzada temporal de la búsqueda de variables
     filas_v = ([(f"Ventana {i + 1}", "búsqueda", a, b, "interna") for i, (_, (a, b)) in enumerate(vent)]
@@ -739,11 +810,11 @@ def _construir():
               "Análisis exploratorio: matriz de dispersión y distribuciones por clase; calidad de datos",
               ("eda_matriz", "eda_clases", "deciles", "observado", "calidad")),
              ("Preparación", "Historial previo por tarjeta y cliente; matriz de diseño ajustada por bloque",
-              "Ingeniería de variables, RFM, cuantiles, one-hot con mínimo, frecuencia, indicadores de faltante, controles de fuga",
-              ("cliente", "catalogo", "candados", "ablacion")),
+              "Ingeniería de variables, RFM, cuantiles, one-hot con mínimo, frecuencia, indicadores de faltante, controles de fuga, auditoría temporal",
+              ("cliente", "catalogo", "candados", "ablacion", "vesta")),
              ("Modelado", "Seis reglas, logística regularizada y siete modelos; partición por tiempo",
-              "CART, bosque, XGBoost, MLP, ensamble, bosque de aislamiento, L2, parada temprana",
-              ("calendario", "modelos", "regularizacion", "aprendizaje")),
+              "CART, bosque, XGBoost, MLP, ensamble, bosque de aislamiento, L2, parada temprana, búsqueda bayesiana (Optuna)",
+              ("calendario", "modelos", "regularizacion", "aprendizaje", "hiperparametros")),
              ("Evaluación", "Prueba congelada en dos meses con hipótesis, intervalos pareados, robustez y traza",
               "Paradoja de la exactitud, F1, ROC, precisión–recall, ganancia y lift, Brier, bootstrap, validación cruzada temporal",
               ("resumen", "hipotesis", "metricas", "ganancia", "espejismo", "prueba", "intervalos", "robustez", "traza", "roc", "calibracion",
@@ -772,8 +843,9 @@ def _construir():
         ("Traza del dinero", "Ambos, solo modelo, solo regla y ninguno suman el fraude del mes", ("traza",)),
         ("Observado contra estimado", "Monto y etiqueta observados; dinero salvado supuesto; calibración", ("observado", "calibracion")),
         ("Lecciones del curso", "Exactitud contra dinero, ROC, PR, lift, beneficio, L2, fuga", ("metricas", "ganancia", "beneficio", "roc", "candados")),
-        ("Ajuste de hiperparámetros y mantenimiento", "Rejilla con parada temprana; reentrenar y adoptar cambios solo si confirman",
-         ("espejismo", "despliegue", "aprendizaje", "validacion")),
+        ("Selección de variables, justificada", "Ablación de F1 a F4; columnas de Vesta auditadas para la versión 2", ("ablacion", "catalogo", "vesta")),
+        ("Ajuste de hiperparámetros y mantenimiento", "Búsqueda bayesiana con validación temporal, confirmada en días nuevos; adoptar cambios solo si confirman",
+         ("hiperparametros", "aprendizaje", "espejismo", "despliegue", "validacion")),
         ("CRISP-DM", "Seis fases; cada lámina indica la suya", ("crisp",)))
     s["requisitos"] = ap(
         "Mapa de requisitos",

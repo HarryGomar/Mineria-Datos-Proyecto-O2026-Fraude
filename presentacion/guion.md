@@ -1,6 +1,6 @@
 # Guion: Qué pagos revisar
 
-Diecisiete láminas para 12 a 14 minutos, menos de un minuto cada una, y dieciocho de apéndice para preguntas. Cada
+Diecisiete láminas para 12 a 14 minutos, menos de un minuto cada una, y veintiuno de apéndice para preguntas. Cada
 lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indica qué se ve y qué se dice.
 
 ## 1 · Qué pagos revisar
@@ -127,7 +127,7 @@ lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indi
 
 **Ver.** Apéndice. Ventaja del modelo con IC 95% contra seis comparadores.
 
-**Decir.** Además de las tres hipótesis, el modelo supera al bosque y empata con el ensamble, que es más complejo. Las columnas opacas de Vesta darían más, pero no se puede saber cuándo se calculan y se excluyeron por diseño.
+**Decir.** Además de las tres hipótesis, el modelo supera al bosque y empata con el ensamble, que es más complejo. Las columnas opacas de Vesta darían más; se excluyeron por diseño, y la auditoría posterior no encontró información futura en ellas.
 
 ## 22 · La ventaja se mantiene en todos los escenarios
 
@@ -187,7 +187,7 @@ lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indi
 
 **Ver.** Apéndice. Dólares de XGBoost con cada conjunto de variables; rombos, la logística.
 
-**Decir.** Con el mismo XGBoost, el historial del cliente agrega 21 mil dólares. Las columnas opacas agregarían 71 mil, pero no se pueden fechar y se excluyeron antes de la prueba.
+**Decir.** Con el mismo XGBoost, el historial del cliente agrega 21 mil dólares. Las columnas opacas agregarían 71 mil; se excluyeron antes de la prueba porque no se sabía cuándo se calculan, y la auditoría posterior no encontró información futura.
 
 ## 32 · La penalización con más dólares no coincide con la de mayor AUC
 
@@ -207,13 +207,25 @@ lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indi
 
 **Decir.** La validación deja de mejorar cerca de 600 árboles, el mismo número que fijó el protocolo; después, el entrenamiento sigue bajando y eso es sobreajuste.
 
-## 35 · Validación cruzada temporal para buscar variables nuevas
+## 35 · Ajustar los hiperparámetros sube en la confirmación, pero no en la prueba
+
+**Ver.** Apéndice. Ventaja de XGBoost, el bosque y la red ajustados sobre su versión del protocolo, en la búsqueda, en la confirmación y en los dos meses de prueba.
+
+**Decir.** Si preguntan por la optimización de hiperparámetros: el modelo final se ajustó después de la prueba, con un diseño registrado antes de correr. Optuna probó 60 combinaciones en tres ventanas del desarrollo; la mejor subió 3.4% ahí y 6% en quince días que no vio. En los dos meses de prueba, la ventaja fue de 0.1%: los hiperparámetros del protocolo ya estaban bien. Ajustar el bosque y la red tampoco cambia el orden. La mejora está en las variables.
+
+## 36 · Las columnas de Vesta pasan la auditoría: +8–9% en la prueba
+
+**Ver.** Apéndice. Dólares del mismo XGBoost sin y con las columnas de Vesta en los cuatro bloques; a la derecha, la auditoría temporal.
+
+**Decir.** Las 367 columnas de Vesta se excluyeron porque no se sabía cuándo se calculan. Las auditamos sin tocar la prueba: en el primer pago de tarjetas nuevas, ninguna predice cuántos pagos hará el cliente después, ninguna separa el fraude sola y las D se comportan como relojes del pasado. Con ellas, el modelo lleva 8 a 9% más dinero en la prueba y gana en los cuatro bloques. Las recomendamos para la versión 2, si Vesta confirma cuándo las calcula y el piloto lo sostiene.
+
+## 37 · Validación cruzada temporal para buscar variables nuevas
 
 **Ver.** Apéndice. Ventanas de búsqueda, días de confirmación y prueba, con su entrenamiento y margen.
 
 **Decir.** Tres ventanas de quince días eligen variables; los días 106 a 120 confirman; la prueba se lee una sola vez. Es el diseño detrás de la lámina 14.
 
-## 36 · La ventaja se repite en los cuatro pliegues
+## 38 · La ventaja se repite en los cuatro pliegues
 
 **Ver.** Apéndice. Ventaja del modelo en los cuatro bloques en el tiempo, los dos que lo eligieron y los dos de prueba, con su parte del oráculo y su lugar entre las políticas elegibles.
 

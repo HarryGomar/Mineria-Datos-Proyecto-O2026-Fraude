@@ -74,6 +74,13 @@ si mejores variables agregaban dinero. Tres grupos nuevos subieron 6.1% en las v
 días de confirmación, que la búsqueda no usó, el modelo con esas variables llevó 5.3% menos que F3. F3 se
 mantiene y el veredicto no cambia (sección 6).
 
+**Versión 2.** Dos estudios posteriores, con diseño escrito antes de correr, buscan cómo mejorar el modelo sin
+tocar el veredicto. Ajustar los hiperparámetros con Optuna sube 6.0% en los días de confirmación, pero +0.1% en
+cada mes de prueba: los del protocolo se quedan (sección 4.7). Las 367 columnas de Vesta, excluidas porque no se
+sabía cuándo se calculan, pasaron una auditoría temporal sin información futura; con ellas, el mismo XGBoost lleva
+8.4% y 8.8% más dinero en la prueba, con intervalos fuera de cero, y gana en los cuatro bloques. Se recomiendan
+para la versión 2, después de confirmar con Vesta cuándo las calcula (sección 4.8).
+
 **Recomendación.** Ordenar la cola con el modelo y medir el efectivo recuperado con un piloto de un mes que
 asigne días al azar a la cola actual o a la del modelo.
 
@@ -280,7 +287,7 @@ un contracargo puede tardar semanas en llegar. Todas las decisiones se tomaron c
   diseño.
 - **Flexibles, sobre F2 y F3.** Árbol CART de profundidad 3, bosque aleatorio, XGBoost, XGBoost ponderado por
   monto, red MLP y ensamble XGBoost + bosque. Hiperparámetros fijos, escritos antes del torneo (XGBoost: 600
-  árboles, profundidad 8, tasa de aprendizaje 0.05).
+  árboles, profundidad 8, tasa de aprendizaje 0.05); su ajuste posterior está en la sección 4.7.
 - **Otros.** Bosque de aislamiento como política no supervisada; XGBoost sobre F1 y F4 para la ablación; oráculo
   como techo.
 
@@ -332,7 +339,8 @@ Con el mismo XGBoost, en miles de dólares:
 
 El historial por tarjeta agrega poco; el del cliente agrega 21 mil dólares. Las columnas opacas agregarían 71 mil
 más, pero la descripción pública no dice en qué momento se calculan, y una variable que puede contener
-información posterior al pago no es defendible en producción. Quedaron fuera antes de la prueba.
+información posterior al pago no es defendible en producción. Quedaron fuera antes de la prueba. Una auditoría
+posterior no encontró información futura en ellas (sección 4.8).
 
 ![Figura 8](figuras/ablacion.svg)
 *Figura 8. Dólares en desarrollo al agregar conjuntos de variables al mismo XGBoost; los rombos corresponden a la logística.*
@@ -363,6 +371,65 @@ mil). El historial de la tarjeta aporta cerca de cero porque el del cliente ya c
 **Controles en D2.** El modelo lleva 264.2 mil dólares a la cola; con las etiquetas permutadas, 117.3 mil (menos
 que ordenar por monto, 171.0 mil); revisar al azar, 12.3 mil. El árbol de profundidad 3 ofrece reglas legibles y
 lleva 159.9 mil. El bosque de aislamiento queda abajo: la rareza por sí sola no identifica fraude.
+
+### 4.7 Optimización de hiperparámetros
+
+En el torneo, los hiperparámetros de los modelos flexibles quedaron fijos antes de correrlo; solo la penalización de la
+logística se eligió por dólares (sección 4.5). La rejilla de la sección 6 se corrió con variables nuevas, no con F3.
+Para no tocar la prueba congelada, el ajuste del modelo final se hizo después, con un diseño registrado en git antes
+de correr (`docs/anexo_hiperparametros.md`, `scripts/13_hiperparametros.py` y `14_hiperparametros_prueba.py`):
+
+- **XGBoost con F3:** búsqueda bayesiana con Optuna (muestreador TPE) de 60 combinaciones de tasa de aprendizaje,
+  profundidad, peso mínimo por hoja, submuestreo de filas y de columnas y regularización L2, en las tres ventanas de la
+  sección 6 (días 61–105). El número de árboles se elige por dólares en diez cortes de cada modelo.
+- **Bosque y red:** rejillas pequeñas en las mismas ventanas.
+- **Confirmación** en los días 106–120 y una sola lectura posterior de la prueba. Todo se compara contra el protocolo
+  entrenado en la misma máquina, porque los dólares cambian con la plataforma.
+
+Ventaja de cada modelo ajustado sobre su versión del protocolo (dólares de fraude en la cola de 60):
+
+| Modelo | Búsqueda (días 61–105) | Confirmación (días 106–120) | Prueba P1 | Prueba P2 |
+|---|---:|---|---|---|
+| XGBoost | +3.4% | **+6.0%** (+2.1% a +10.6%) | **+0.1%** (−3.5% a +3.2%) | **+0.1%** (−4.5% a +4.7%) |
+| Bosque aleatorio | +6.4% | +2.7% (−3.0% a +8.5%) | +2.8% (−1.5% a +6.8%) | −0.2% (−2.2% a +2.1%) |
+| Red | +14.8% | −30.1% (−43.9% a −14.4%) | +6.8% (−2.3% a +15.7%) | −5.4% (−13.1% a +2.9%) |
+
+- **XGBoost ajustado** (profundidad 12, 22% de las columnas, L2 = 96, tasa 0.037, 815 árboles) pasa la regla en la
+  búsqueda y se confirma en 15 días, pero no se repite en los 62 días de la prueba. Con los parámetros del protocolo,
+  el mejor número de árboles por dólares es 600, el mismo del protocolo.
+- **El orden del torneo no cambia:** el bosque ajustado queda 7.9% y 6.7% debajo de XGBoost ajustado en la prueba, y
+  la red, 29% debajo.
+- **Conclusión:** los hiperparámetros del protocolo se quedan; ya estaban cerca de su óptimo para la métrica de la
+  decisión. La mejora del modelo está en las variables (sección 4.8).
+
+### 4.8 Columnas de Vesta: auditoría temporal y versión 2
+
+Las 367 columnas de Vesta quedaron fuera porque no se sabía cuándo se calculan (sección 4.4). Después de la prueba se
+auditaron con los días 1–120 (`scripts/15_auditoria_vesta.py`, `docs/anexo_columnas_vesta.md`), con tres pruebas:
+
+| Prueba | Qué detecta | Resultado |
+|---|---|---|
+| Tarjeta nueva, sin etiquetas | En el primer pago de 119,236 tarjetas dadas de alta ese día, ¿la columna predice cuántos pagos hará el cliente después? | Ninguna C ni V pasa de 0.094 de correlación; la hora del día, un dato del presente, da 0.206. La única D por encima de 0.2 es D9, que es la hora del día (correlación 0.998) |
+| Reloj de las D, sin etiquetas | ¿La D cuenta días desde un evento pasado? | D1 y D2 avanzan con el calendario en 100% y 99% de los pares; D3 sigue a la brecha con el pago anterior (0.95), no con el siguiente (0.44); D2 y D3 no existen en el primer pago de una tarjeta nueva |
+| Separación, con etiquetas | ¿Alguna columna separa el fraude casi perfecto por sí sola? | El AUC más alto de una columna sola es 0.746 |
+
+La auditoría descarta las fugas temporales comunes: columnas calculadas al final del periodo, conteos que incluyen
+pagos futuros o relojes que miran hacia adelante. No demuestra que Vesta las calcule en tiempo real, y algunas V
+podrían resumir el historial de contracargos de la cuenta. Con esa advertencia, el rendimiento ya medido es
+consistente:
+
+| Bloque | F3 (miles de USD) | F4 (miles de USD) | Cambio | Precisión de la cola F3 → F4 |
+|---|---:|---:|---:|---|
+| Desarrollo D1 (días 61–90) | 183.7 | 219.7 | +19.6% | |
+| Desarrollo D2 (días 91–120) | 264.2 | 299.0 | +13.2% | |
+| Prueba P1 (días 121–151) | 211.4 | 229.2 | +8.4% | 33% → 46% |
+| Prueba P2 (días 152–182) | 226.7 | 246.7 | +8.8% | 28% → 41% |
+
+En la prueba, el intervalo pareado de F3 contra F4 queda entero bajo cero en los dos meses (−14.7% a −0.7% y −13.9% a
+−2.0%). **Se recomienda F4 como versión 2 del modelo**, con los hiperparámetros del protocolo, para el siguiente
+reentrenamiento. Ningún bloque es nuevo para F4, así que la recomendación descansa en la auditoría y en la consistencia
+de los cuatro bloques: antes de adoptarla hay que preguntar a Vesta cuándo calcula cada grupo y medirla en el piloto
+contra F3, con F3 como respaldo.
 
 ## 5. Evaluación en los dos meses de prueba
 
@@ -537,7 +604,8 @@ sospechoso. Más de 220 mil dólares al mes no los revisa ninguna de las dos.
 ### 5.10 Diagnósticos de la prueba que no son condición
 
 - **Columnas opacas (F4).** XGBoost con F4 llevaría 229.2 y 246.7 mil dólares, 8.4% y 8.8% más que F3. La
-  decisión de excluirlas se tomó antes y no cambia.
+  decisión de excluirlas se tomó antes y no cambia el veredicto; la sección 4.8 las audita y las recomienda para la
+  versión 2.
 - **Ensamble.** XGBoost + bosque lleva 210.9 y 230.2 mil dólares, prácticamente igual que XGBoost solo; su
   complejidad adicional no se justifica.
 - **Bosque de aislamiento.** 125.5 y 125.9 mil dólares, por debajo de la regla.
@@ -639,6 +707,8 @@ evaluar cambios futuros al modelo.
 
 **Cambios al modelo.** Cualquier variable o hiperparámetro nuevo pasa por el procedimiento de la sección 6:
 validación temporal con origen móvil, barra fijada antes y un bloque de confirmación que la búsqueda no usa.
+La primera candidata es la versión 2 con las columnas de Vesta (sección 4.8): se adopta si Vesta confirma que las
+calcula antes del cierre del día y si el piloto la sostiene frente a F3.
 
 ## 8. Limitaciones
 
@@ -676,6 +746,8 @@ validación temporal con origen móvil, barra fijada antes y un bloque de confir
 | Importancia por permutación | Sección 4.6 |
 | Validación temporal, bootstrap pareado | Secciones 4.1 y 5.2 |
 | Validación cruzada temporal, selección hacia adelante, rejilla con parada temprana, curva de aprendizaje | Sección 6 |
+| Búsqueda bayesiana de hiperparámetros (Optuna), número de árboles elegido por dólares | Sección 4.7 |
+| Auditoría de fuga temporal: disponibilidad de cada variable al momento de decidir | Sección 4.8 |
 
 ## 10. Reproducibilidad
 
@@ -689,6 +761,9 @@ python scripts/04b_lecciones.py       # costos, calibración, regularización
 python scripts/04c_curvas_curso.py    # métricas y curvas del curso
 python scripts/06_variables.py        # anexo: búsqueda de variables (días 1-120)
 python scripts/07_anexo_prueba.py     # anexo: lectura posterior de la prueba
+python scripts/13_hiperparametros.py  # anexo: ajuste de hiperparámetros (días 1-120)
+python scripts/14_hiperparametros_prueba.py  # anexo: lectura posterior de la prueba con el ajuste
+python scripts/15_auditoria_vesta.py  # anexo: auditoría temporal de las columnas de Vesta (días 1-120)
 python scripts/05_presentacion.py --pdf
 python scripts/08_cuaderno.py         # cuaderno ejecutado
 python scripts/09_reporte.py --pdf    # este reporte
@@ -699,6 +774,8 @@ python scripts/09_reporte.py --pdf    # este reporte
 - `docs/criterio_desarrollo.md` es la regla de selección, escrita antes del torneo.
 - `docs/anexo_variables.md` es el diseño de la búsqueda de variables, escrito antes de correrla, con su
   resultado.
+- `docs/anexo_hiperparametros.md` es el diseño del ajuste de hiperparámetros, registrado en git antes de correrlo,
+  con su resultado. `docs/anexo_columnas_vesta.md` es la auditoría de las columnas de Vesta.
 - Los resultados de cada paso están en `resultados/`. Los puntajes por pago de la prueba y del anexo se guardan
   con los datos procesados, fuera del repositorio.
 - Las versiones de los paquetes están fijadas en `pyproject.toml` (Python 3.12).
