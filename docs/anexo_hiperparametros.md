@@ -87,4 +87,30 @@ modelos chicos) solo prueba el código.
 
 ## Resultado
 
-Se agrega después de correr `13` y `14`.
+Agregado después de correr `13` y `14` en macOS arm64 (Apple M2, 8 hilos), con xgboost 2.1.1 y optuna 5.1.0. Las
+cifras están en `resultados/hiperparametros.json` y `resultados/hiperparametros_prueba.json`.
+
+**Búsqueda (días 61–105).** El protocolo entrenado en esta máquina lleva 304,444 USD en las tres ventanas. Con sus
+parámetros, el mejor corte por dólares es de 600 árboles, el mismo del protocolo. De las 60 combinaciones, 40
+terminaron y 20 se podaron. La mejor (tasa 0.037, profundidad 12, peso mínimo por hoja 1.5, 60% de las filas, 22% de
+las columnas, L2 = 96, 815 árboles) lleva 314,697 USD: +3.4%, con mejora en 2 de 3 ventanas, así que pasa la regla de
+adopción. Las cinco mejores caen en la misma región: profundidad 11–12, 20–27% de las columnas y L2 de 64 a 100.
+El bosque mejora con hojas de 20 pagos (269,716 contra 253,417 USD del protocolo) y la red con alpha 0.01 y hasta 200
+épocas (218,110 contra 189,933).
+
+**Confirmación (días 106–120).** XGBoost ajustado lleva 177,201 USD contra 167,159 del protocolo: +6.0%, IC 95% de
++2.1% a +10.6%, gana 10 de 15 días. Con la regla de este diseño, el ajuste queda **confirmado**. El bosque ajustado
+no mejora de forma significativa (+2.7%, IC −3.0% a +8.5%) y queda 5.4% debajo de XGBoost ajustado. La red ajustada
+cae 30.1% (IC −43.9% a −14.4%) aunque su AUC sube.
+
+**Lectura posterior de la prueba.** El protocolo entrenado en esta máquina lleva 217,641 USD en P1 y 230,274 en P2
+(publicados: 211,446 y 226,682; la diferencia es de plataforma y coincide con la del PR #3). XGBoost ajustado lleva
+217,812 y 230,436: **+0.1% en cada mes**, con IC de −3.5% a +3.2% y de −4.5% a +4.7%. Gana 17 y 16 de 31 días. Su
+AUC baja de 0.868 a 0.864 y de 0.876 a 0.869. El bosque ajustado sigue debajo de XGBoost (−7.9% y −6.7%) y la red,
+muy abajo (−29%).
+
+**Conclusión.** El ajuste se confirmó en 15 días y no se repite en los 62 días de la prueba. La lectura de la prueba no
+es confirmatoria, pero tiene cuatro veces más días y no muestra ninguna ganancia, así que **no se recomienda cambiar
+los hiperparámetros**: los del protocolo ya estaban cerca de su óptimo para la métrica de la decisión. Ajustar el
+bosque y la red no cambia el orden del torneo. La palanca para mejorar el modelo son las variables
+(`docs/anexo_columnas_vesta.md`), no los hiperparámetros.
