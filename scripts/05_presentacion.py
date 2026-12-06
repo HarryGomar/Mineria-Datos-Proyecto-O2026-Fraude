@@ -1,6 +1,6 @@
 """Presentación autónoma (presentacion/que-pagos-revisar.html) y, con --pdf, su PDF.
 
-Las cifras se leen de resultados/ (scripts 01 a 04, 04b_lecciones, 04c_curvas_curso, 06_variables y 07_anexo_prueba); el guion vive en presentacion/guion.md.
+Las cifras se leen de resultados/ (scripts 01 a 04, 04b_lecciones, 04c_curvas_curso, 06_variables, 07_anexo_prueba y 13 a 18); el guion vive en presentacion/guion.md.
 Uso: python scripts/05_presentacion.py [--pdf]
 """
 from __future__ import annotations

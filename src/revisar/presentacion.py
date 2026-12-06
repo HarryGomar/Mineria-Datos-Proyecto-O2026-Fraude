@@ -22,7 +22,8 @@ P = ("P1", "P2")
 CHARLA = ("portada", "resumen", "decision", "matriz", "eda_matriz", "eda_clases", "deciles", "cliente", "calendario", "modelos",
           "hipotesis", "metricas", "ganancia", "espejismo", "beneficio", "despliegue", "cierre")
 ANEXO = ("crisp", "requisitos", "prueba", "intervalos", "robustez", "costo", "traza", "roc", "calibracion", "observado", "calidad",
-         "catalogo", "candados", "ablacion", "regularizacion", "importancia", "aprendizaje", "hiperparametros", "vesta", "validacion", "pliegues")
+         "catalogo", "candados", "ablacion", "regularizacion", "importancia", "aprendizaje", "hiperparametros", "vesta", "version2", "validacion",
+         "pliegues")
 FASE = ("1 · Comprensión del negocio", "2 · Comprensión de los datos", "3 · Preparación de los datos", "4 · Modelado",
         "5 · Evaluación", "6 · Despliegue")
 NOMBRE = {"XGB": "XGBoost", "ENS": "Ensamble XGBoost + bosque", "XGB_pond": "XGBoost ponderado por monto", "RF": "Bosque aleatorio",
@@ -715,7 +716,9 @@ def _construir():
         + ('<div class="rule"><p><b>El ajuste es la versión recomendada</b></p><p>Para el siguiente reentrenamiento.</p></div>'
            if sube_prueba else
            '<div class="rule"><p><b>Los hiperparámetros del protocolo se quedan</b></p>'
-           f'<p>La mejora está en las variables: las columnas de Vesta ({donde["vesta"]}).</p></div>')
+           + ('<p>Tampoco con semillas promediadas. ' if not any(_j(f"hiperparametros_semillas_{c}.json")["confirmacion"]["confirmado"]
+                                                                                   for c in ("F3", "F4")) else '<p>')
+           + f'La mejora está en F4 y en reentrenar ({_lam(donde, "vesta", "version2")}).</p></div>')
         + '</aside></div>',
         f"Diseño registrado en docs/anexo_hiperparametros.md antes de correr · Optuna (TPE), {len(hx['combinaciones'])} combinaciones · "
         "La prueba ya se había abierto: su lectura no es confirmatoria", FASE[3])
@@ -749,8 +752,40 @@ def _construir():
         f'{abs(rf_["hora del día (presente)"]["rho_futuros"]):.2f}.</p>'
         f'<div class="rule"><p><b>Ninguna columna separa el fraude sola</b></p><p>AUC máximo de una columna: {auc_max:.3f}. '
         'Las D avanzan como relojes del pasado.</p></div></aside></div>',
-        "Diseño y advertencias en docs/anexo_columnas_vesta.md · Versión 2 recomendada si Vesta confirma cuándo las calcula "
-        "y el piloto la sostiene", FASE[2])
+        f"Diseño y advertencias en docs/anexo_columnas_vesta.md · Base de la versión 2 ({donde['version2']}), si Vesta confirma "
+        "cuándo las calcula y el piloto la sostiene", FASE[2])
+
+    # Versión 2: F4 con semillas promediadas y reentrenamiento semanal (docs/anexo_version2.md)
+    V2 = _j("version2.json")
+    of, f4p, v2n = "Oficial: XGBoost F3", "F4 con el protocolo", "Versión 2"
+    bv = V2["bloques"]
+    v2t = ('<table class="matrix compacta"><thead><tr><th scope="col">Bloque</th><th scope="col">Oficial · XGBoost F3</th>'
+           '<th scope="col">F4 con el protocolo</th><th scope="col">Versión 2</th><th scope="col">Versión 2 contra el oficial</th></tr></thead><tbody>'
+           + "".join(f'<tr><th scope="row">{"Desarrollo" if b[0] == "D" else "Prueba"} {b}<small>días {d["dias"][0]}–{d["dias"][1]}</small></th>'
+                     f'<td style="--cell:{neutro}"><b>{mil(d["usd"][of])} mil</b></td><td style="--cell:{neutro}"><b>{mil(d["usd"][f4p])} mil</b></td>'
+                     f'<td style="--cell:{neutro}"><b>{mil(d["usd"][v2n])} mil</b></td>'
+                     f'<td style="--cell:{_tinte(d["contrastes"][f"{v2n} vs {of}"]["rel"], .3)}"><b>{pct(d["contrastes"][f"{v2n} vs {of}"]["rel"], d=1)}</b>'
+                     f'<small>IC {ic(d["contrastes"][f"{v2n} vs {of}"]["rel_ic95"], d=0)}</small></td></tr>' for b, d in bv.items())
+           + "</tbody></table>"
+           '<p class="matrix-key">Dólares de fraude en la cola de 60 · Todos entrenados en la misma corrida · D1 y D2 eligieron las mejoras · '
+           'El tono crece con la ventaja</p>')
+    v2_p = [bv[y]["contrastes"][f"{v2n} vs {of}"] for y in P]
+    v2_tot = sum(bv[y]["usd"][v2n] for y in P) / sum(bv[y]["usd"][of] for y in P) - 1
+    nombres_e = {"semillas": "promedio de semillas", "recencia": "peso por recencia", "semanal": "reentrenamiento semanal",
+                 "hiperparametros": "hiperparámetros ajustados"}
+    entra = [nombres_e[k] for k, v in V2["entra"].items() if v]
+    fuera = [nombres_e[k] for k, v in V2["entra"].items() if not v]
+    s["version2"] = ap(
+        (f"La versión 2 lleva {min(c['rel'] for c in v2_p) * 100:.0f}–{pct(max(c['rel'] for c in v2_p), False)} más que el modelo oficial en la prueba"
+         if all(c["rel_ic95"][0] > 0 for c in v2_p) else "La versión 2 no supera con claridad al modelo oficial en la prueba"),
+        f'<div class="split matrix-split fill"><div class="matrix-block">{v2t}</div><aside class="argument">'
+        f'<p class="sub">Versión 2 contra el oficial, dos meses de prueba</p><p class="big">{pct(v2_tot, d=1)}</p>'
+        f'<p>{V2["version2"]["conjunto"]} con {" y ".join(entra)}; hiperparámetros del protocolo.</p>'
+        f'<div class="rule"><p><b>No entran: {" ni ".join(fuera)}</b></p>'
+        '<p>No pasaron las reglas fijadas antes de correr. El reentrenamiento semanal es la mejora más consistente: también sube con F3.</p></div>'
+        '</aside></div>',
+        "Reglas registradas en docs/anexo_version2.md antes de correr · Posterior a la prueba: no confirmatoria · "
+        "El oficial sigue siendo F3", FASE[3])
 
     # Validación cruzada temporal de la búsqueda de variables
     filas_v = ([(f"Ventana {i + 1}", "búsqueda", a, b, "interna") for i, (_, (a, b)) in enumerate(vent)]
@@ -813,8 +848,8 @@ def _construir():
               "Ingeniería de variables, RFM, cuantiles, one-hot con mínimo, frecuencia, indicadores de faltante, controles de fuga, auditoría temporal",
               ("cliente", "catalogo", "candados", "ablacion", "vesta")),
              ("Modelado", "Seis reglas, logística regularizada y siete modelos; partición por tiempo",
-              "CART, bosque, XGBoost, MLP, ensamble, bosque de aislamiento, L2, parada temprana, búsqueda bayesiana (Optuna)",
-              ("calendario", "modelos", "regularizacion", "aprendizaje", "hiperparametros")),
+              "CART, bosque, XGBoost, MLP, ensamble, bosque de aislamiento, L2, parada temprana, búsqueda bayesiana (Optuna), promedio de semillas, reentrenamiento semanal",
+              ("calendario", "modelos", "regularizacion", "aprendizaje", "hiperparametros", "version2")),
              ("Evaluación", "Prueba congelada en dos meses con hipótesis, intervalos pareados, robustez y traza",
               "Paradoja de la exactitud, F1, ROC, precisión–recall, ganancia y lift, Brier, bootstrap, validación cruzada temporal",
               ("resumen", "hipotesis", "metricas", "ganancia", "espejismo", "prueba", "intervalos", "robustez", "traza", "roc", "calibracion",
@@ -845,7 +880,7 @@ def _construir():
         ("Lecciones del curso", "Exactitud contra dinero, ROC, PR, lift, beneficio, L2, fuga", ("metricas", "ganancia", "beneficio", "roc", "candados")),
         ("Selección de variables, justificada", "Ablación de F1 a F4; columnas de Vesta auditadas para la versión 2", ("ablacion", "catalogo", "vesta")),
         ("Ajuste de hiperparámetros y mantenimiento", "Búsqueda bayesiana con validación temporal, confirmada en días nuevos; adoptar cambios solo si confirman",
-         ("hiperparametros", "aprendizaje", "espejismo", "despliegue", "validacion")),
+         ("hiperparametros", "version2", "aprendizaje", "espejismo", "despliegue", "validacion")),
         ("CRISP-DM", "Seis fases; cada lámina indica la suya", ("crisp",)))
     s["requisitos"] = ap(
         "Mapa de requisitos",

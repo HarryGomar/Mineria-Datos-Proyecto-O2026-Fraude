@@ -6,7 +6,7 @@ recalcula la evaluación desde el puntaje de cada pago (dólares, matriz
 de confusión, métricas, bootstrap) y compara el veredicto con el protocolo congelado. El código importante se imprime
 desde src/revisar/ con inspect, así que lo que se lee es lo que corre.
 
-Requiere los scripts 00 a 07 (datos, resultados/ y puntajes en datos/procesados) y las figuras de la presentación.
+Requiere los scripts 00 a 07 y 13 a 18 (datos, resultados/ y puntajes en datos/procesados) y las figuras de la presentación.
 Uso: python scripts/08_cuaderno.py
 """
 from __future__ import annotations
@@ -728,6 +728,90 @@ confirmación (IC {ic(cx["rel_ic95"])}). En la lectura posterior de la prueba: {
 if sostiene else '''La lectura de la prueba no es confirmatoria, pero tiene cuatro veces más días que la confirmación y no muestra
 ganancia: **los hiperparámetros del protocolo se quedan**. El bosque y la red ajustados tampoco superan a XGBoost, así que el
 orden del torneo no cambia. La mejora del modelo está en las variables: las columnas de Vesta auditadas en 3.3.'''))"""),
+    M(r"""**Repetición con semillas promediadas (anexo de la versión 2).** Con la misma configuración, la semilla sola mueve
+el dinero de 4% a 5% por mes: más de lo que ganaba la mejor combinación. Se repitió la búsqueda con cada combinación
+promediada en varias semillas (tres con F3, dos con F4) y solo sobre los cuatro hiperparámetros que se movieron, con las
+mismas reglas de adopción y de confirmación (`scripts/17_hiperparametros_semillas.py`, `docs/anexo_version2.md`)."""),
+    C(r"""HS = {c: leer(f"hiperparametros_semillas_{c}.json") for c in ("F3", "F4")}
+con_ic = lambda k: f"{pc(k['rel'])} ({ic(k['rel_ic95'])})"  # noqa: E731
+filas = {}
+for c, h in HS.items():
+    b, mp = h["busqueda"], h["busqueda"]["mejor"]["params"]
+    filas[c] = {"semillas por combinación": len(h["diseno"]["semillas"]), "combinaciones": h["diseno"]["combinaciones"],
+                "mejor combinación": f"tasa {mp['learning_rate']:.3f}, profundidad {mp['max_depth']}, columnas {mp['colsample_bytree']:.2f}, "
+                                     f"L2 {mp['reg_lambda']:.0f}, {h['busqueda']['mejor']['arboles']} árboles",
+                "búsqueda (3 ventanas)": f"{pc(b['ganancia'])}, mejora en {b['suben']} de 3", "confirmación (106–120)": con_ic(h["confirmacion"]["contraste"]),
+                "¿confirmado?": "sí" if h["confirmacion"]["confirmado"] else "no",
+                **{f"prueba {y}": con_ic(h["prueba"][y]["contraste"]) for y in P}}
+pd.DataFrame(filas)"""),
+    C(r"""Markdown(f'''Con F3, la mejor combinación gana {pc(HS["F3"]["busqueda"]["ganancia"])} en la búsqueda y se encoge a
+{pc(HS["F3"]["confirmacion"]["contraste"]["rel"])} en la confirmación: con una sola semilla había dado {pc(cx["rel"])}, así que buena parte
+de esa ventaja era la semilla. Con F4 tampoco se confirma ({pc(HS["F4"]["confirmacion"]["contraste"]["rel"])}). Las lecturas de la prueba
+de F4 son positivas, pero la regla, fijada antes, pedía confirmar primero. **Los hiperparámetros del protocolo se quedan**, ahora con
+más evidencia.''')"""),
+    M(r"""### 4.4 Versión 2: semillas, recencia y reentrenamiento semanal
+
+Estudio posterior a la prueba, con diseño y reglas registrados en git antes de correr (`docs/anexo_version2.md`,
+`scripts/16_proceso.py` y `18_version2.py`). No cambia el veredicto. Se prueban tres mejoras del proceso, cada una
+sobre la anterior, y se deciden con los bloques de desarrollo D1 y D2:
+
+- **Promedio de semillas** (cinco con F3, tres con F4): se adopta si no pierde más de 1% contra la semilla 0.
+- **Peso por recencia** (la mitad cada 30, 60 o 120 días hacia atrás): la mejor vida media se adopta si sube al menos
+  1% y en los dos bloques.
+- **Reentrenamiento cada 7 días** con los pagos de 30 días o más, como promete el despliegue (6.1): la misma regla.
+
+Después se lee la prueba una sola vez. La versión 2 junta sobre F4 lo que se adoptó en desarrollo y además sube en P1 y
+en P2."""),
+    C(r"""PR = {c: leer(f"proceso_{c}.json") for c in ("F3", "F4")}
+decide = lambda e: f"{pc(e['ganancia'])} → {'se adopta' if e['adopta'] else 'no se adopta'}"  # noqa: E731
+pd.DataFrame({c: {"promedio de semillas": f"{len(r['diseno']['semillas'])} semillas, " + decide(r["decision"]["etapas"]["semillas"]),
+                  "recencia (la mejor vida media)": f"{r['decision']['etapas']['recencia']['mejor_vida_media']} días, " + decide(r["decision"]["etapas"]["recencia"]),
+                  "reentrenamiento semanal": decide(r["decision"]["etapas"]["semanal"])}
+              for c, r in PR.items()}).rename_axis("desarrollo, D1 + D2")"""),
+    C(r"""tipo = lambda n: "promedio de semillas" if n.startswith("Promedio") else "recencia" if n.startswith("Recencia") else "semanal"  # noqa: E731
+filas = []
+for c, r in PR.items():
+    for y, d in r["prueba"].items():
+        prot, *otras = d["usd"]
+        filas.append({"conjunto": c, "mes": y, "semilla 0 (mil USD)": mil(d["usd"][prot]),
+                      **{tipo(n): con_ic(d["contrastes"][f"{n} vs {prot}"]) for n in otras}})
+pd.DataFrame(filas).set_index(["conjunto", "mes"]).rename_axis(columns="prueba, contra la semilla 0")"""),
+    C(r"""V2 = leer("version2.json")
+print("Entran a la versión 2:", ", ".join(k for k, v in V2["entra"].items() if v), "· no entran:",
+      ", ".join(k for k, v in V2["entra"].items() if not v))
+print(f"Versión 2: {V2['version2']['conjunto']}, semillas {V2['version2']['semillas']}, reentrenamiento semanal, "
+      f"hiperparámetros del protocolo ({V2['version2']['arboles']} árboles).")
+POL = ["Mejor regla", "Oficial: XGBoost F3", "F4 con el protocolo", "Versión 2"]
+filas = {}
+for b, d in V2["bloques"].items():
+    k1, k2 = d["contrastes"]["Versión 2 vs Oficial: XGBoost F3"], d["contrastes"]["Versión 2 vs F4 con el protocolo"]
+    filas[f"{b} (días {d['dias'][0]}–{d['dias'][1]})"] = {**{f"{n} (mil USD)": mil(d["usd"][n]) for n in POL},
+                                                         "versión 2 vs oficial": con_ic(k1),
+                                                         "días que gana": f"{k1['dias_gana']} de {d['dias'][1] - d['dias'][0] + 1}",
+                                                         "versión 2 vs F4 con el protocolo": con_ic(k2)}
+pd.DataFrame(filas).T"""),
+    C(r"""f, ax = plt.subplots(figsize=(11, 3.6))
+colores = [GRIS, "#9fc3e7", AZUL, NARANJA]
+for i, n in enumerate(POL):
+    ax.bar(np.arange(4) + (i - 1.5) * 0.2, [V2["bloques"][b]["usd"][n] / 1e3 for b in V2["bloques"]], 0.2, color=colores[i], label=n)
+ax.set_xticks(range(4), [f"{b}\n(días {d['dias'][0]}–{d['dias'][1]})" for b, d in V2["bloques"].items()])
+ax.axvline(1.5, color="#a5aebc", lw=1, ls=":")
+ax.text(1.55, ax.get_ylim()[1] * 0.95, "prueba", color="#5b6676", fontsize=9)
+ax.set(ylabel="mil USD de fraude en la cola", title="Versión 2 contra el modelo oficial, con las mismas 60 revisiones diarias")
+ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper left")
+plt.tight_layout(); plt.show()"""),
+    C(r"""usd_v2 = {n: sum(V2["bloques"][y]["usd"][n] for y in P) for n in POL}
+kp = {y: V2["bloques"][y]["contrastes"]["Versión 2 vs Oficial: XGBoost F3"] for y in P}
+Markdown(f'''En los dos meses de prueba, la versión 2 lleva {usd_v2["Versión 2"] / 1e3:,.0f} mil USD contra {usd_v2["Oficial: XGBoost F3"] / 1e3:,.0f} mil
+del modelo oficial: **{pc(usd_v2["Versión 2"] / usd_v2["Oficial: XGBoost F3"] - 1)}**, con intervalos fuera de cero en P1 ({ic(kp["P1"]["rel_ic95"])}) y
+en P2 ({ic(kp["P2"]["rel_ic95"])}). Las columnas de Vesta aportan una parte y el reentrenamiento semanal con semillas, otra. Es la mejora más
+consistente del proyecto: el reentrenamiento semanal también sube con F3, en desarrollo y en los dos meses. La recencia no sirve.
+
+D1 y D2 eligieron las mejoras y la prueba ya se había leído, así que nada de esto es confirmatorio. **El modelo oficial sigue
+siendo XGBoost con F3; la versión 2 es la recomendación para el despliegue**, a medir contra F3 en el piloto, con días nuevos.
+En D1 y D2 los mismos modelos dan de 1% a 3% distinto que en `16_proceso.py`: `18` carga los pagos hasta el día 182 y la media
+previa del monto se redondea distinto en el undécimo decimal. No es fuga, pero basta para cambiar los árboles como una semilla
+(`docs/anexo_version2.md`).''')"""),
 ]
 
 EVALUACION = [
@@ -1092,7 +1176,8 @@ print("Parte del fraude que detiene el modelo según la semana del mes (promedio
       ", ".join(f"semana {w}: {v:.0%}" for w, v in edad.items()))"""),
     M(r"""En los dos meses el modelo supera a la regla todas las semanas, la deriva del monto y de la probabilidad queda lejos
 del umbral y la parte del fraude que detiene no cae de forma clara entre la semana 1 y la 4, con modelos de 31 a 61
-días de edad. El reentrenamiento semanal es una precaución: el monitoreo es lo que dice cuándo hace falta.
+días de edad. Aun así, reentrenar cada semana sí agrega dinero: medido en la sección 4.4, sube con F3 y con F4, en
+desarrollo y en los dos meses de prueba. El monitoreo dice si el modelo de la semana se está degradando.
 
 ## 7. Conclusiones"""),
     C(r"""Markdown(f'''Con las mismas 60 revisiones diarias, en los días 121–182 la mejor regla lleva {tot(REGLA) / 1e3:,.0f} mil USD de fraude a la cola,
@@ -1116,7 +1201,8 @@ se cumplen en los dos meses.
 - Con un cupo fijo, la pregunta es de orden, no de clasificación: ordenar por probabilidad × monto vale más que mejorar el AUC.
 - De las variables nuevas, la que más dinero agrega es el historial del cliente reconstruido (tarjeta + dirección + fecha de alta).
 - Una mejora que solo aparece en las ventanas que la eligieron no es mejora: la confirmación en días nuevos la descartó.
-- Ajustar los hiperparámetros no movió el dinero en la prueba; las columnas de Vesta, auditadas sin información futura, suben 8–9%: la palanca son las variables.
+- Ajustar los hiperparámetros no movió el dinero en la prueba, ni con una semilla ni con varias promediadas. Las palancas son las variables y el proceso: las columnas de Vesta, auditadas sin información futura, y reentrenar cada semana.
+- La versión 2 (F4, tres semillas y reentrenamiento semanal) lleva {(usd_v2["Versión 2"] / usd_v2["Oficial: XGBoost F3"] - 1) * 100:.1f}% más que el modelo oficial en los dos meses de prueba (4.4). Es posterior a la prueba: se recomienda para el despliegue y se mide en el piloto.
 
 **Limitaciones**
 
