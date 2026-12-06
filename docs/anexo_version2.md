@@ -83,4 +83,76 @@ Registradas en el mismo commit que este documento, antes de correr.
 
 ## Resultado
 
-Se agrega después de correr.
+Corrido el 5 y 6 de diciembre de 2026 en macOS arm64 (Apple M2, 8 GB), en unas 6 horas en total. Las huellas de los cuatro
+archivos coinciden con las de arriba y los archivos congelados no cambiaron (`revisar.congelado.verificar()`). Los
+números están en `resultados/proceso_F3.json`, `proceso_F4.json`, `hiperparametros_semillas_F3.json`,
+`hiperparametros_semillas_F4.json` y `version2.json`. Los intervalos son IC 95% del bootstrap pareado por día.
+
+### Qué entró a la versión 2
+
+| Mejora (sobre F4) | Desarrollo (D1 + D2 o ventanas) | Prueba, P1 / P2 | ¿Entra? |
+|---|---|---|---|
+| Promedio de 3 semillas | +0.2% contra la semilla 0: se adopta | +0.5% / +1.2% | **Sí** |
+| Recencia (mejor: vida media de 120 días) | −0.4%: no se adopta | (+0.4% / +2.3%) | No |
+| Reentrenamiento semanal | +5.5%; sube en D1 (+8.2%) y en D2 (+3.5%): se adopta | +6.3% / +0.3% sobre el promedio de semillas | **Sí** |
+| Hiperparámetros | +1.9%, mejor en 3 de 3 ventanas; confirmación +0.5% [−2.8, +5.7]: no confirmado | (+3.1% / +1.6%) | No |
+
+La versión 2 es **F4, promedio de tres semillas y reentrenamiento cada 7 días**, con los hiperparámetros del protocolo
+(600 árboles, profundidad 8, tasa 0.05). Entre paréntesis, lecturas de la prueba de mejoras que ya habían quedado fuera en
+desarrollo: no se usaron para decidir.
+
+### Versión 2 contra el modelo oficial
+
+Dólares de fraude en la cola de 60 revisiones diarias, todos los modelos entrenados en la misma corrida:
+
+| Bloque | Oficial (XGBoost F3) | F4 con el protocolo | **Versión 2** | Versión 2 vs oficial | Versión 2 vs F4 con el protocolo | Mejor regla |
+|---|---:|---:|---:|---|---|---:|
+| D1 (61–90) | 181,313 | 224,192 | **237,588** | +31.0% [+19.4, +45.0], 27 de 30 días | +6.0% [+0.9, +12.8] | 73,313 |
+| D2 (91–120) | 276,921 | 296,605 | **318,029** | +14.8% [+10.4, +20.3], 27 de 30 días | +7.2% [+1.5, +13.3] | 201,473 |
+| P1 (121–151) | 217,641 | 229,577 | **245,312** | +12.7% [+4.8, +21.3], 26 de 31 días | +6.9% [+3.4, +10.4] | 162,577 |
+| P2 (152–182) | 230,274 | 246,934 | **250,710** | +8.9% [+3.7, +15.4], 24 de 31 días | +1.5% [−0.2, +3.7] | 138,721 |
+
+En los dos meses de prueba, la versión 2 encuentra 496,022 dólares de fraude contra 447,915 del oficial: **+10.7%, unos
+48,000 dólares más con las mismas 60 revisiones diarias**. Le gana al oficial en los cuatro bloques y el intervalo excluye
+el cero en los cuatro. De esa ventaja, F4 aporta +5.5% y +7.2%, y el reentrenamiento semanal con semillas, +6.9% y +1.5%.
+D1 y D2 eligieron las mejoras, así que la evidencia que cuenta es la de P1 y P2, con las advertencias de arriba.
+
+### Lo que dijeron las demás pruebas
+
+- **El reentrenamiento semanal es la mejora más consistente.** También con F3 sube en desarrollo (+3.6%, en los dos
+  bloques) y en la prueba: +3.7% [−0.3, +8.4] en P1 y +1.3% [−1.6, +4.5] en P2 contra el protocolo. Es lo único que
+  mejora en los dos conjuntos, en desarrollo y en los dos meses de prueba.
+- **Los hiperparámetros del protocolo se quedan, ahora con más evidencia.** Con F3 y semillas promediadas, la mejor
+  combinación ganaba 4.9% en la búsqueda (2 de 3 ventanas) y se encogió a +1.3% [−2.3, +5.0] en la confirmación; en la
+  prueba dio −1.0% y +1.3%. En el primer ajuste, con una sola semilla, la confirmación había dado +6.0%: buena parte de
+  esa ventaja era la semilla. Con F4 la mejor combinación (tasa 0.049, profundidad 9, columnas 0.26, 363 árboles) no se
+  confirmó; en la prueba dio +3.1% [−0.8, +6.9] y +1.6% [−1.0, +4.8]. No entra porque la regla, fijada antes, pedía
+  confirmarla, y cambiarla después de ver la prueba sería justo el error que este anexo quiere evitar. Queda como pista
+  para días nuevos.
+- **La recencia no sirve.** Con F3 la vida media de 30 días se adoptó en desarrollo (+1.3%) y en la prueba dio −1.8% y
+  +0.5%; con F4 ninguna vida media pasó en desarrollo.
+- **El promedio de semillas aporta estabilidad, no dinero.** Con F3 las cinco semillas van de 211,069 a 217,932 en P1
+  (3.3% de rango) y la semilla 0, la del protocolo, fue de las mejores: el promedio de cinco quedó −0.2% debajo de ella en
+  los dos meses. Con F4 el promedio de tres quedó +0.5% y +1.2% arriba. El promedio no depende de qué semilla tocó.
+
+### Una diferencia numérica que no es fuga
+
+En `18`, D1 y D2 dan de 1% a 3% distinto que los mismos modelos en `16` (el oficial en D1: 181,313 contra 183,102). `16`
+carga los pagos hasta el día 120 para decidir sin ver la prueba; `18` carga hasta el día 182. Se compararon las dos cargas
+en los días 1 a 120: mismas filas, mismo orden y 92 de 97 columnas idénticas. Las otras cinco, `h_*_razon_monto`,
+difieren alrededor del undécimo decimal, porque `cargar` calcula la media previa con una suma acumulada sobre toda la
+tabla y más filas cambian el redondeo. XGBoost corta sobre esos valores, y una diferencia así cambia los árboles como
+los cambia una semilla. No es fuga: las variables solo usan pagos anteriores. Dentro de cada script todos los modelos
+usan la misma carga, y P1 y P2, que en `16` y `18` usan la misma, coinciden al dólar. Es una razón más para no creer
+diferencias de 1% a 3% de un solo modelo.
+
+### Qué significa
+
+- **El veredicto oficial no cambia.** El protocolo eligió XGBoost con F3 y la prueba congelada lo midió. La versión 2 es
+  posterior a la prueba y ninguna de sus lecturas es confirmatoria.
+- **Para desplegar, la recomendación es la versión 2:** F4, tres semillas y reentrenamiento semanal. Desarrollo y prueba
+  apuntan en la misma dirección en los cuatro bloques, y la mejora más grande, el reentrenamiento semanal, es lo que el
+  despliegue ya prometía. En esta Mac cada semana cuesta de 2 a 4 minutos, según cuántos días tenga el
+  entrenamiento: armar la matriz y entrenar tres modelos.
+- **Lo que la confirmaría:** días posteriores al 182, que este conjunto no tiene. La forma honesta de adoptarla es
+  correrla en paralelo con el modelo oficial las primeras semanas y comparar dólares por día.
