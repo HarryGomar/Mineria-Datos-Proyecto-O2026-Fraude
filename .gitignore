@@ -14,3 +14,6 @@ datos/procesados/
 
 # Corridas rápidas de prueba de los scripts 06 y 07
 resultados/*_rapido.json
+
+# Modelos entrenados por scripts/19_modelo_final.py
+modelos/

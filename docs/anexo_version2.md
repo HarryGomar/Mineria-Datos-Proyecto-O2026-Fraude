@@ -150,9 +150,30 @@ diferencias de 1% a 3% de un solo modelo.
 
 - **El veredicto oficial no cambia.** El protocolo eligió XGBoost con F3 y la prueba congelada lo midió. La versión 2 es
   posterior a la prueba y ninguna de sus lecturas es confirmatoria.
-- **Para desplegar, la recomendación es la versión 2:** F4, tres semillas y reentrenamiento semanal. Desarrollo y prueba
+- **La versión 2 es el modelo que entregamos:** F4, tres semillas y reentrenamiento semanal. Desarrollo y prueba
   apuntan en la misma dirección en los cuatro bloques, y la mejora más grande, el reentrenamiento semanal, es lo que el
-  despliegue ya prometía. En esta Mac cada semana cuesta de 2 a 4 minutos, según cuántos días tenga el
-  entrenamiento: armar la matriz y entrenar tres modelos.
-- **Lo que la confirmaría:** días posteriores al 182, que este conjunto no tiene. La forma honesta de adoptarla es
-  correrla en paralelo con el modelo oficial las primeras semanas y comparar dólares por día.
+  despliegue ya prometía. Queda implementada en `scripts/19_modelo_final.py` (sección siguiente).
+- **Lo que la confirmaría:** días posteriores al 182, que este conjunto no tiene. El modelo que opera desde el día 183
+  ya está entrenado; con días nuevos, sus dólares por noche se comparan contra los del modelo oficial.
+
+## Implementación
+
+`scripts/19_modelo_final.py` (con `src/revisar/operacion.py`) pone en operación la configuración que guardó `18` en
+`resultados/version2.json`. No forma parte del diseño registrado: no elige nada y no lee la prueba para decidir.
+
+- **Cada semana** entrena con todos los pagos de 30 días o más: un diseño de F4 y un XGBoost por semilla.
+- **Guarda el modelo** en `modelos/version2/` (11 MB, fuera del repositorio) y comprueba que al abrirlo da las mismas
+  probabilidades.
+- **Cada noche** puntúa los pagos del día con el promedio de semillas y manda a la cola los 60 de mayor probabilidad ×
+  monto, con la misma regla de selección que la evaluación.
+
+Corrido el 7 de diciembre de 2026 en la misma Mac:
+
+| Modelo | Aprende de | Pagos | Fraudes | Entrenamiento |
+|---|---|---:|---:|---:|
+| Opera los días 173 a 179, una de las semanas que midió `18` | Días 1–142 | 477,397 | 16,824 | 289 s |
+| Opera desde el día 183, después de los datos | Días 1–152 | 505,110 | 17,669 | 254 s |
+
+En la semana 173–179 las colas suman 420 pagos, 194 fraudes y 73,913 de los 124,814 dólares de fraude de la semana. Son
+los mismos dólares, noche por noche, que `18` le midió a la versión 2 en esos días: el modelo en operación es el
+evaluado. El resultado está en `resultados/modelo_final.json`.
