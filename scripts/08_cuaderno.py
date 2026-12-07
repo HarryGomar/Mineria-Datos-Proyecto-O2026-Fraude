@@ -6,7 +6,7 @@ recalcula la evaluación desde el puntaje de cada pago (dólares, matriz
 de confusión, métricas, bootstrap) y compara el veredicto con el protocolo congelado. El código importante se imprime
 desde src/revisar/ con inspect, así que lo que se lee es lo que corre.
 
-Requiere los scripts 00 a 07 y 13 a 18 (datos, resultados/ y puntajes en datos/procesados) y las figuras de la presentación.
+Requiere los scripts 00 a 07 y 13 a 19 (datos, resultados/ y puntajes en datos/procesados) y las figuras de la presentación.
 Uso: python scripts/08_cuaderno.py
 """
 from __future__ import annotations
@@ -476,8 +476,8 @@ pd.DataFrame({b: {"F3 (mil USD)": mil(a), "F4 (mil USD)": mil(c), "cambio": pc(c
     M(r"""Ninguna C ni V predice la actividad futura del cliente: la hora del día, un dato del presente, se relaciona más con
 ella. La única D por encima es D9, que es la hora del día. Las D se comportan como relojes del pasado, y ninguna columna
 separa el fraude sola. Con ellas, el mismo XGBoost lleva más dinero en los cuatro bloques. La auditoría no prueba que
-Vesta las calcule en tiempo real y ningún bloque es nuevo para F4: son la **versión 2 recomendada**, a confirmar con
-Vesta y en el piloto. El modelo oficial sigue siendo F3.
+Vesta las calcule en tiempo real y ningún bloque es nuevo para F4. Entran a la **versión 2, el modelo que entregamos**
+(4.4 y 6.1); el veredicto del protocolo sigue siendo sobre F3.
 
 **Importancia por permutación en dólares (D2).** Cuánto dinero se pierde al barajar cada grupo de variables."""),
     C(r"""dg = S["diagnosticos_D2"]
@@ -807,8 +807,8 @@ del modelo oficial: **{pc(usd_v2["Versión 2"] / usd_v2["Oficial: XGBoost F3"] -
 en P2 ({ic(kp["P2"]["rel_ic95"])}). Las columnas de Vesta aportan una parte y el reentrenamiento semanal con semillas, otra. Es la mejora más
 consistente del proyecto: el reentrenamiento semanal también sube con F3, en desarrollo y en los dos meses. La recencia no sirve.
 
-D1 y D2 eligieron las mejoras y la prueba ya se había leído, así que nada de esto es confirmatorio. **El modelo oficial sigue
-siendo XGBoost con F3; la versión 2 es la recomendación para el despliegue**, a medir contra F3 en el piloto, con días nuevos.
+D1 y D2 eligieron las mejoras y la prueba ya se había leído, así que nada de esto es confirmatorio: el veredicto del protocolo
+es sobre XGBoost con F3. **La versión 2 es el modelo que entregamos y queda implementada** en `19_modelo_final.py` (6.1).
 En D1 y D2 los mismos modelos dan de 1% a 3% distinto que en `16_proceso.py`: `18` carga los pagos hasta el día 182 y la media
 previa del monto se redondea distinto en el undécimo decimal. No es fuga, pero basta para cambiar los árboles como una semilla
 (`docs/anexo_version2.md`).''')"""),
@@ -1093,7 +1093,7 @@ DESPLIEGUE = [
 |---|---|---|
 | Operación | Cada noche | Se puntúan los pagos del día y los 60 con mayor fraude esperado pasan a la cola. La decisión sobre cada pago sigue siendo del equipo. |
 | Etiquetas | A los 30 días | Llega el contracargo y cada pago queda etiquetado. |
-| Reentrenamiento | Cada semana | Con los pagos de más de 30 días, que ya tienen etiqueta, con el mismo código (`Diseno` + XGBoost). |
+| Reentrenamiento | Cada semana | `19_modelo_final.py` entrena la versión 2 (F4, tres semillas) con los pagos de más de 30 días, que ya tienen etiqueta. |
 | Piloto | Primer mes | Los días se asignan al azar a la cola actual o a la del modelo, para medir el efectivo recuperado. |
 | Respaldo | Si el modelo falla | Si dos semanas seguidas detiene menos que la regla, se vuelve a la tabla por segmento. |
 
@@ -1114,6 +1114,21 @@ top = cola.head(12)
 top.assign(probabilidad=top[FINAL].map("{:.1%}".format), resultado=np.where(top["fraude"] == 1, "fraude", "legítimo"))[
     ["producto", "tarjeta", "monto", "probabilidad", "fraude esperado", "resultado"]].round(1).reset_index(drop=True).rename(index=lambda i: i + 1)"""),
     C(r"""fig("cola_noche", "operacion")"""),
+    M(r"""**El modelo que entregamos: la versión 2 en operación.** `19_modelo_final.py` hace el ciclo de la tabla con la versión 2
+(4.4): entrena cada semana con los pagos que ya tienen etiqueta, guarda el modelo y arma la cola de cada noche. Se corrió en
+una semana de los datos, la del día 173, que también midió `18_version2.py`, y con el modelo que operaría después del día 182."""),
+    C(r"""MF = leer("modelo_final.json")
+sem, fin_ = MF["semana"], MF["final"]
+print(f"Semana {sem['dias'][0]}–{sem['dias'][1]}: el modelo aprende de los días {sem['modelo']['aprende_de_dias'][0]}–{sem['modelo']['aprende_de_dias'][1]} "
+      f"({sem['modelo']['pagos']:,} pagos, {sem['modelo']['fraudes']:,} fraudes) y entrena en {sem['segundos_entrenar'] / 60:.1f} min.")
+print("La cola atrapa los mismos dólares que la evaluación de 18_version2.py:", sem.get("coincide_con_18"))
+print(f"Modelo para operar desde el día {fin_['modelo']['opera_desde_dia']}: aprende de los días {fin_['modelo']['aprende_de_dias'][0]}–"
+      f"{fin_['modelo']['aprende_de_dias'][1]} ({fin_['modelo']['pagos']:,} pagos), entrena en {fin_['segundos_entrenar'] / 60:.1f} min "
+      f"y al abrirlo da las mismas probabilidades: {fin_['reabre_igual']}.")
+t = pd.DataFrame(sem["noches"]).set_index("dia")
+pd.DataFrame({"pagos": t["pagos"], "fraudes del día": t["fraudes"], "fraudes en la cola": t["fraudes_en_cola"],
+              "USD de fraude del día": t["usd_fraude"].round(0), "USD en la cola": t["usd_en_cola"].round(0),
+              "parte de los USD": (t["usd_en_cola"] / t["usd_fraude"]).map("{:.0%}".format)})"""),
     M(r"""### 6.2 Mantenimiento: monitoreo de la degradación
 
 | Qué se mide | Cada cuándo | Señal de alarma | Qué se hace |
@@ -1202,7 +1217,7 @@ se cumplen en los dos meses.
 - De las variables nuevas, la que más dinero agrega es el historial del cliente reconstruido (tarjeta + dirección + fecha de alta).
 - Una mejora que solo aparece en las ventanas que la eligieron no es mejora: la confirmación en días nuevos la descartó.
 - Ajustar los hiperparámetros no movió el dinero en la prueba, ni con una semilla ni con varias promediadas. Las palancas son las variables y el proceso: las columnas de Vesta, auditadas sin información futura, y reentrenar cada semana.
-- La versión 2 (F4, tres semillas y reentrenamiento semanal) lleva {(usd_v2["Versión 2"] / usd_v2["Oficial: XGBoost F3"] - 1) * 100:.1f}% más que el modelo oficial en los dos meses de prueba (4.4). Es posterior a la prueba: se recomienda para el despliegue y se mide en el piloto.
+- La versión 2 (F4, tres semillas y reentrenamiento semanal) lleva {(usd_v2["Versión 2"] / usd_v2["Oficial: XGBoost F3"] - 1) * 100:.1f}% más que el modelo oficial en los dos meses de prueba (4.4). Es el modelo que entregamos, implementado en `19_modelo_final.py` (6.1); como es posterior a la prueba, su ventaja no es confirmatoria.
 
 **Limitaciones**
 

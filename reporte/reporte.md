@@ -74,15 +74,16 @@ si mejores variables agregaban dinero. Tres grupos nuevos subieron 6.1% en las v
 días de confirmación, que la búsqueda no usó, el modelo con esas variables llevó 5.3% menos que F3. F3 se
 mantiene y el veredicto no cambia (sección 6).
 
-**Versión 2.** Tres estudios posteriores, con diseño registrado en git antes de correr, buscan cómo mejorar el
-modelo sin tocar el veredicto. Ajustar los hiperparámetros no sube el dinero en la prueba, ni con una semilla ni con
+**Versión 2: el modelo que entregamos.** Tres estudios posteriores, con diseño registrado en git antes de correr,
+mejoran el modelo sin tocar el veredicto. Ajustar los hiperparámetros no sube el dinero en la prueba, ni con una semilla ni con
 varias promediadas: los del protocolo se quedan (sección 4.7). Las 367 columnas de Vesta, excluidas porque no se
 sabía cuándo se calculan, pasaron una auditoría temporal sin información futura (sección 4.8). Reentrenar cada
 semana, como promete el despliegue, también agrega dinero. **La versión 2 (F4, promedio de tres semillas y
 reentrenamiento semanal) lleva 12.7% y 8.9% más dinero que el modelo oficial en los dos meses de prueba**, con
-intervalos fuera de cero y ventaja en los cuatro bloques (sección 4.9). Ninguna de esas lecturas es confirmatoria:
-se recomienda para el despliegue, después de confirmar con Vesta cuándo calcula sus columnas y de medirla contra F3
-en el piloto.
+intervalos fuera de cero y ventaja en los cuatro bloques (sección 4.9). Está implementada:
+`scripts/19_modelo_final.py` la entrena cada semana con los pagos que ya tienen etiqueta y arma la cola de cada noche
+(sección 7). Como se diseñó después de abrir la prueba, su ventaja no es confirmatoria; la prueba congelada confirmó
+el modelo oficial.
 
 **Recomendación.** Ordenar la cola con el modelo y medir el efectivo recuperado con un piloto de un mes que
 asigne días al azar a la cola actual o a la del modelo.
@@ -475,8 +476,8 @@ entrenado en la misma corrida (miles de dólares en la cola de 60):
 - **El reentrenamiento semanal es la mejora más consistente**: es la única que sube con los dos conjuntos, en
   desarrollo y en los dos meses. La recencia no sirve. El promedio de semillas aporta estabilidad más que dinero: con
   F3, las cinco semillas van de 211.1 a 217.9 mil dólares en P1.
-- **No es confirmatorio.** D1 y D2 eligieron las mejoras y la prueba ya se había leído. El modelo oficial sigue siendo
-  XGBoost con F3; la versión 2 es la recomendación para el despliegue (sección 7).
+- **No es confirmatorio.** D1 y D2 eligieron las mejoras y la prueba ya se había leído; el veredicto del protocolo es
+  sobre el modelo oficial, XGBoost con F3. La versión 2 es el modelo que entregamos y queda implementada (sección 7).
 - **Comparaciones dentro de la misma corrida.** Los dólares cambian con la máquina y, en D1 y D2, con hasta qué día se
   cargan los datos: la media previa del monto se redondea distinto en el undécimo decimal, lo que basta para cambiar
   los árboles como una semilla. No es fuga; el anexo lo documenta.
@@ -746,8 +747,8 @@ evaluar cambios futuros al modelo.
 
 | Etapa | Cuándo | Qué se hace |
 |---|---|---|
-| Operación | Cada noche | Se puntúan los pagos del día y los 60 con mayor fraude esperado pasan a la cola. La decisión sobre cada pago sigue siendo del equipo |
-| Reentrenamiento | Cada semana | Con los pagos de más de 30 días, que ya tienen etiqueta |
+| Operación | Cada noche | La versión 2 puntúa los pagos del día y los 60 con mayor fraude esperado pasan a la cola. La decisión sobre cada pago sigue siendo del equipo |
+| Reentrenamiento | Cada semana | `scripts/19_modelo_final.py` entrena la versión 2 con los pagos de 30 días o más, que ya tienen etiqueta, y la guarda |
 | Piloto | Primer mes | Los días se asignan al azar a la cola actual o a la del modelo, para medir el efectivo recuperado |
 | Monitoreo | Cada semana | Dólares por revisión, precisión, monto medio de la cola y mezcla de productos |
 | Respaldo | Si el modelo falla | Si durante dos semanas queda por debajo de la regla, se vuelve a la tabla por segmento |
@@ -757,9 +758,27 @@ evaluar cambios futuros al modelo.
 
 **Cambios al modelo.** Cualquier variable o hiperparámetro nuevo pasa por el procedimiento de la sección 6:
 validación temporal con origen móvil, barra fijada antes y un bloque de confirmación que la búsqueda no usa.
-La primera candidata es la versión 2 (sección 4.9): F4, promedio de tres semillas y reentrenamiento semanal. Se adopta
-si Vesta confirma que calcula sus columnas antes del cierre del día y si el piloto la sostiene frente a F3.
-Reentrenarla cada semana cuesta de 2 a 4 minutos en una laptop.
+La versión 2 (sección 4.9) pasó ese procedimiento con reglas registradas antes de correr.
+
+**Implementación: el modelo que entregamos es la versión 2.** `scripts/19_modelo_final.py` hace el ciclo de la tabla:
+
+- **Entrena cada semana.** F4, tres semillas y los hiperparámetros del protocolo, con todos los pagos de 30 días o
+  más. En una laptop con 8 GB tarda unos 5 minutos.
+- **Guarda el modelo y lo vuelve a abrir.** Son 11 MB en `modelos/`, fuera del repositorio. El script comprueba que
+  el modelo abierto da las mismas probabilidades que el recién entrenado.
+- **Arma la cola de cada noche** con la misma regla de selección que la evaluación.
+
+Se corrió dos veces:
+
+| Modelo | Aprende de | Pagos | Fraudes | Entrenamiento |
+|---|---|---:|---:|---:|
+| Opera los días 173 a 179 | Días 1–142 | 477,397 | 16,824 | 4.8 min |
+| Opera desde el día 183, después de los datos | Días 1–152 | 505,110 | 17,669 | 4.2 min |
+
+En la semana 173–179, las siete colas suman 420 pagos: 194 son fraude (46%) y llevan 73.9 mil de los 124.8 mil USD de
+fraude de la semana (59%). Son exactamente los dólares que midió la evaluación de la sección 4.9 en esos días, así que
+el modelo en operación es el mismo que se evaluó. En operación necesita que Vesta entregue sus columnas al cierre de
+cada día; la auditoría (sección 4.8) no encontró información futura en ellas.
 
 ## 8. Limitaciones
 
@@ -821,6 +840,7 @@ python scripts/16_proceso.py --conjunto F4
 python scripts/17_hiperparametros_semillas.py --conjunto F3   # versión 2: hiperparámetros con semillas promediadas
 python scripts/17_hiperparametros_semillas.py --conjunto F4
 python scripts/18_version2.py         # versión 2 contra el modelo oficial
+python scripts/19_modelo_final.py     # modelo final: entrena la versión 2, la guarda y arma la cola de cada noche
 python scripts/05_presentacion.py --pdf
 python scripts/08_cuaderno.py         # cuaderno ejecutado
 python scripts/09_reporte.py --pdf    # este reporte

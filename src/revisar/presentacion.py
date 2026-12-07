@@ -399,12 +399,14 @@ def _construir():
                                  ("Mejor regla", [float(r[REGLA]) for r in pdias], G.NARANJA),
                                  [("Logística", [float(r[LOGIT]) for r in pdias], G.VERDE, False), ("Revisar al azar", azar, G.GRIS_MEDIO, True)],
                                  R["P2"]["dias"][0], gana_dias)
+    bv2 = _j("version2.json")["bloques"]
+    v2_extra = sum(bv2[y]["usd"]["Versión 2"] for y in P) / sum(bv2[y]["usd"]["Oficial: XGBoost F3"] for y in P) - 1
     s["cierre"] = pagina(
         "Recomendamos adoptar el modelo",
         _split(F["acumulado"],
                '<ol class="pasos">'
-               f'<li><b>Adoptar el modelo con el cupo actual</b><span>Desde la próxima noche, con el mismo equipo y las mismas {cupo} revisiones.'
-               '</span></li>'
+               f'<li><b>Adoptar el modelo en su versión 2</b><span>Ya implementada: se reentrena cada semana y en la prueba llevó '
+               f'{pct(v2_extra, False, d=1)} más que el modelo probado ({donde["version2"]}). Mismo equipo, mismas {cupo} revisiones.</span></li>'
                '<li><b>Confirmarlo con un piloto de un mes</b><span>En días elegidos al azar se usa la lista actual o la del modelo, '
                'para medir el efectivo recuperado.</span></li>'
                f'<li><b>Medir lo que cuesta una revisión</b><span>Si cuesta 10 USD, revisar cientos de pagos al día deja '
@@ -752,8 +754,8 @@ def _construir():
         f'{abs(rf_["hora del día (presente)"]["rho_futuros"]):.2f}.</p>'
         f'<div class="rule"><p><b>Ninguna columna separa el fraude sola</b></p><p>AUC máximo de una columna: {auc_max:.3f}. '
         'Las D avanzan como relojes del pasado.</p></div></aside></div>',
-        f"Diseño y advertencias en docs/anexo_columnas_vesta.md · Base de la versión 2 ({donde['version2']}), si Vesta confirma "
-        "cuándo las calcula y el piloto la sostiene", FASE[2])
+        f"Diseño y advertencias en docs/anexo_columnas_vesta.md · Base de la versión 2, el modelo que entregamos "
+        f"({donde['version2']})", FASE[2])
 
     # Versión 2: F4 con semillas promediadas y reentrenamiento semanal (docs/anexo_version2.md)
     V2 = _j("version2.json")
@@ -784,8 +786,8 @@ def _construir():
         f'<div class="rule"><p><b>No entran: {" ni ".join(fuera)}</b></p>'
         '<p>No pasaron las reglas fijadas antes de correr. El reentrenamiento semanal es la mejora más consistente: también sube con F3.</p></div>'
         '</aside></div>',
-        "Reglas registradas en docs/anexo_version2.md antes de correr · Posterior a la prueba: no confirmatoria · "
-        "El oficial sigue siendo F3", FASE[3])
+        "Diseño en docs/anexo_version2.md, antes de correr · Posterior a la prueba: no confirmatoria · "
+        "Implementada en scripts/19_modelo_final.py", FASE[3])
 
     # Validación cruzada temporal de la búsqueda de variables
     filas_v = ([(f"Ventana {i + 1}", "búsqueda", a, b, "interna") for i, (_, (a, b)) in enumerate(vent)]

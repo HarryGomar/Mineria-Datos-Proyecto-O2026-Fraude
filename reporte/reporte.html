@@ -139,15 +139,16 @@ ya marcadas.</p>
 si mejores variables agregaban dinero. Tres grupos nuevos subieron 6.1% en las ventanas de búsqueda, pero en los
 días de confirmación, que la búsqueda no usó, el modelo con esas variables llevó 5.3% menos que F3. F3 se
 mantiene y el veredicto no cambia (sección 6).</p>
-<p><strong>Versión 2.</strong> Tres estudios posteriores, con diseño registrado en git antes de correr, buscan cómo mejorar el
-modelo sin tocar el veredicto. Ajustar los hiperparámetros no sube el dinero en la prueba, ni con una semilla ni con
+<p><strong>Versión 2: el modelo que entregamos.</strong> Tres estudios posteriores, con diseño registrado en git antes de correr,
+mejoran el modelo sin tocar el veredicto. Ajustar los hiperparámetros no sube el dinero en la prueba, ni con una semilla ni con
 varias promediadas: los del protocolo se quedan (sección 4.7). Las 367 columnas de Vesta, excluidas porque no se
 sabía cuándo se calculan, pasaron una auditoría temporal sin información futura (sección 4.8). Reentrenar cada
 semana, como promete el despliegue, también agrega dinero. <strong>La versión 2 (F4, promedio de tres semillas y
 reentrenamiento semanal) lleva 12.7% y 8.9% más dinero que el modelo oficial en los dos meses de prueba</strong>, con
-intervalos fuera de cero y ventaja en los cuatro bloques (sección 4.9). Ninguna de esas lecturas es confirmatoria:
-se recomienda para el despliegue, después de confirmar con Vesta cuándo calcula sus columnas y de medirla contra F3
-en el piloto.</p>
+intervalos fuera de cero y ventaja en los cuatro bloques (sección 4.9). Está implementada:
+<code>scripts/19_modelo_final.py</code> la entrena cada semana con los pagos que ya tienen etiqueta y arma la cola de cada noche
+(sección 7). Como se diseñó después de abrir la prueba, su ventaja no es confirmatoria; la prueba congelada confirmó
+el modelo oficial.</p>
 <p><strong>Recomendación.</strong> Ordenar la cola con el modelo y medir el efectivo recuperado con un piloto de un mes que
 asigne días al azar a la cola actual o a la del modelo.</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1064 720" width="1064" height="720" role="img" aria-label="Dólares de fraude atrapados por la mejor regla y por el modelo en cada mes de prueba."><style>
@@ -1152,8 +1153,8 @@ entrenado en la misma corrida (miles de dólares en la cola de 60):</p>
 <li><strong>El reentrenamiento semanal es la mejora más consistente</strong>: es la única que sube con los dos conjuntos, en
   desarrollo y en los dos meses. La recencia no sirve. El promedio de semillas aporta estabilidad más que dinero: con
   F3, las cinco semillas van de 211.1 a 217.9 mil dólares en P1.</li>
-<li><strong>No es confirmatorio.</strong> D1 y D2 eligieron las mejoras y la prueba ya se había leído. El modelo oficial sigue siendo
-  XGBoost con F3; la versión 2 es la recomendación para el despliegue (sección 7).</li>
+<li><strong>No es confirmatorio.</strong> D1 y D2 eligieron las mejoras y la prueba ya se había leído; el veredicto del protocolo es
+  sobre el modelo oficial, XGBoost con F3. La versión 2 es el modelo que entregamos y queda implementada (sección 7).</li>
 <li><strong>Comparaciones dentro de la misma corrida.</strong> Los dólares cambian con la máquina y, en D1 y D2, con hasta qué día se
   cargan los datos: la media previa del monto se redondea distinto en el undécimo decimal, lo que basta para cambiar
   los árboles como una semilla. No es fuga; el anexo lo documenta.</li>
@@ -1913,12 +1914,12 @@ evaluar cambios futuros al modelo.</p>
 <tr>
 <td>Operación</td>
 <td>Cada noche</td>
-<td>Se puntúan los pagos del día y los 60 con mayor fraude esperado pasan a la cola. La decisión sobre cada pago sigue siendo del equipo</td>
+<td>La versión 2 puntúa los pagos del día y los 60 con mayor fraude esperado pasan a la cola. La decisión sobre cada pago sigue siendo del equipo</td>
 </tr>
 <tr>
 <td>Reentrenamiento</td>
 <td>Cada semana</td>
-<td>Con los pagos de más de 30 días, que ya tienen etiqueta</td>
+<td><code>scripts/19_modelo_final.py</code> entrena la versión 2 con los pagos de 30 días o más, que ya tienen etiqueta, y la guarda</td>
 </tr>
 <tr>
 <td>Piloto</td>
@@ -1941,9 +1942,47 @@ evaluar cambios futuros al modelo.</p>
 5.7) en lugar de fijarse en 60; el modelo deja más neto en todos los costos evaluados.</p>
 <p><strong>Cambios al modelo.</strong> Cualquier variable o hiperparámetro nuevo pasa por el procedimiento de la sección 6:
 validación temporal con origen móvil, barra fijada antes y un bloque de confirmación que la búsqueda no usa.
-La primera candidata es la versión 2 (sección 4.9): F4, promedio de tres semillas y reentrenamiento semanal. Se adopta
-si Vesta confirma que calcula sus columnas antes del cierre del día y si el piloto la sostiene frente a F3.
-Reentrenarla cada semana cuesta de 2 a 4 minutos en una laptop.</p>
+La versión 2 (sección 4.9) pasó ese procedimiento con reglas registradas antes de correr.</p>
+<p><strong>Implementación: el modelo que entregamos es la versión 2.</strong> <code>scripts/19_modelo_final.py</code> hace el ciclo de la tabla:</p>
+<ul>
+<li><strong>Entrena cada semana.</strong> F4, tres semillas y los hiperparámetros del protocolo, con todos los pagos de 30 días o
+  más. En una laptop con 8 GB tarda unos 5 minutos.</li>
+<li><strong>Guarda el modelo y lo vuelve a abrir.</strong> Son 11 MB en <code>modelos/</code>, fuera del repositorio. El script comprueba que
+  el modelo abierto da las mismas probabilidades que el recién entrenado.</li>
+<li><strong>Arma la cola de cada noche</strong> con la misma regla de selección que la evaluación.</li>
+</ul>
+<p>Se corrió dos veces:</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Aprende de</th>
+<th style="text-align: right;">Pagos</th>
+<th style="text-align: right;">Fraudes</th>
+<th style="text-align: right;">Entrenamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opera los días 173 a 179</td>
+<td>Días 1–142</td>
+<td style="text-align: right;">477,397</td>
+<td style="text-align: right;">16,824</td>
+<td style="text-align: right;">4.8 min</td>
+</tr>
+<tr>
+<td>Opera desde el día 183, después de los datos</td>
+<td>Días 1–152</td>
+<td style="text-align: right;">505,110</td>
+<td style="text-align: right;">17,669</td>
+<td style="text-align: right;">4.2 min</td>
+</tr>
+</tbody>
+</table>
+<p>En la semana 173–179, las siete colas suman 420 pagos: 194 son fraude (46%) y llevan 73.9 mil de los 124.8 mil USD de
+fraude de la semana (59%). Son exactamente los dólares que midió la evaluación de la sección 4.9 en esos días, así que
+el modelo en operación es el mismo que se evaluó. En operación necesita que Vesta entregue sus columnas al cierre de
+cada día; la auditoría (sección 4.8) no encontró información futura en ellas.</p>
 <h2>8. Limitaciones</h2>
 <ul>
 <li><strong>Dinero etiquetado, no efectivo.</strong> La métrica supone que revisar un fraude evita su monto completo. Mide
@@ -2065,6 +2104,7 @@ python scripts/16_proceso.py --conjunto F4
 python scripts/17_hiperparametros_semillas.py --conjunto F3   # versión 2: hiperparámetros con semillas promediadas
 python scripts/17_hiperparametros_semillas.py --conjunto F4
 python scripts/18_version2.py         # versión 2 contra el modelo oficial
+python scripts/19_modelo_final.py     # modelo final: entrena la versión 2, la guarda y arma la cola de cada noche
 python scripts/05_presentacion.py --pdf
 python scripts/08_cuaderno.py         # cuaderno ejecutado
 python scripts/09_reporte.py --pdf    # este reporte

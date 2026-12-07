@@ -22,7 +22,7 @@ Dónde se cumple cada requisito del proyecto final en los cuatro entregables: el
 | Quitar los casos más grandes | Sin pagos sobre el percentil 99, monto topado, cupos de 30 y 120, días 121–144 | 5.8 | 3.1, 5.2 | A5 |
 | Traza del dinero | Ambos, solo modelo, solo regla y ninguno suman el fraude del mes | 5.9 | 5.2 | A7 |
 | Observado contra supuesto | Monto y etiqueta observados; dinero salvado supuesto; calibración | 5.6, 8 | 5.1, 7 | A9, A10 |
-| Despliegue | Cola nocturna, reentrenamiento semanal (medido en la versión 2), piloto aleatorio, monitoreo y respaldo | 4.9, 7 | 4.4, 6.1 | 15, 16, 17, A20 |
+| Despliegue | Cola nocturna, reentrenamiento semanal (medido en la versión 2), piloto aleatorio, monitoreo y respaldo; modelo final implementado en `scripts/19_modelo_final.py` | 4.9, 7 | 4.4, 6.1 | 15, 16, 17, A20 |
 | Mantenimiento | Monitoreo semanal con respaldo (dinero contra la regla, precisión, deriva PSI), corrido sobre la prueba; búsqueda de variables y ajuste de hiperparámetros con validación cruzada temporal y bloque de confirmación; versión 2 con reglas registradas antes de correr | 4.7, 4.9, 6, 7 | 3.3, 4.3, 4.4, 6.2 | 14, 16, A17, A18, A20, A21 |
 | Limitaciones | Dinero etiquetado, práctica desconocida, etiqueta propagada, margen de 30 días | 8 | 7 | A10, A11 |
 | Reproducibilidad | Datos públicos con huella SHA-256, protocolo con huellas del código, scripts numerados; el cuaderno vuelve a entrenar el modelo final y recalcula la evaluación desde el puntaje de cada pago | 10 | 0, 2.1, 4.2 y todo el cuaderno | 9, A2, A13 |
