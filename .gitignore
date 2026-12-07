@@ -3,6 +3,7 @@
 __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
+.DS_Store
 
 # Rutas locales y datos (se descargan con scripts/00_descargar.py)
 config_local.json
