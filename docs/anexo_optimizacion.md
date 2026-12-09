@@ -1,6 +1,6 @@
 # Anexo: optimización de hiperparámetros con validación cruzada temporal
 
-> **Evidencia de participación, no para fusionar.** Este anexo vive en la rama `evidencia-participacion-no-pr`; ver `NO_HACER_PR.md`.
+> **Evidencia de participación, no para fusionar.** Este anexo vive en la rama `intento-de-mejora-fallido`; ver `NO_HACER_PR.md`.
 
 Escrito el 29 de noviembre de 2026, antes de correr `scripts/20_optimizacion.py` sobre los días 1–120 y antes de la
 lectura de `scripts/21_optimizacion_prueba.py` sobre los días 121–182.
