@@ -59,6 +59,7 @@ tabla de arriba porque esta corrida fue en macOS y la publicada en Windows.
 | Mapa de requisitos | [`docs/mapa_requisitos.md`](docs/mapa_requisitos.md) |
 | Protocolo congelado | [`docs/protocolo.md`](docs/protocolo.md) |
 | Ajuste de hiperparámetros (diseño registrado antes de correr y resultado) | [`docs/anexo_hiperparametros.md`](docs/anexo_hiperparametros.md) |
+| Regla afinada, Lasso y Elastic Net, búsqueda aleatoria de XGBoost y explicaciones SHAP (diseño registrado antes de correr y resultado) | [`docs/anexo_optimizacion.md`](docs/anexo_optimizacion.md) |
 | Auditoría temporal de las columnas de Vesta | [`docs/anexo_columnas_vesta.md`](docs/anexo_columnas_vesta.md) |
 | Versión 2: semillas, recencia, reentrenamiento semanal e hiperparámetros con semillas promediadas (diseño registrado antes de correr y resultado) | [`docs/anexo_version2.md`](docs/anexo_version2.md) |
 | Modelo final en operación (versión 2): entrenamiento semanal y cola de cada noche | [`scripts/19_modelo_final.py`](scripts/19_modelo_final.py) y [`resultados/modelo_final.json`](resultados/modelo_final.json) |
@@ -72,7 +73,7 @@ La presentación HTML es un solo archivo: hay que descargarlo y abrirlo en el na
 datos/fuente.json        dirección y huella SHA-256 de la copia pública de los datos
 docs/                    criterio de selección, protocolo congelado, diseño del anexo, mapa de requisitos
 src/revisar/             datos y variables, políticas, evaluación, figuras y presentación
-scripts/                 00 a 19: descarga, exploración, desarrollo, prueba, anexos, versión 2, modelo final y entregables
+scripts/                 00 a 22: descarga, exploración, desarrollo, prueba, anexos, versión 2, modelo final y entregables
 resultados/              resultados de cada paso (JSON y CSV)
 notebooks/               cuaderno ejecutado
 reporte/                 reporte en Markdown, HTML y PDF, con sus figuras en SVG
@@ -96,6 +97,9 @@ python scripts/04b_lecciones.py
 python scripts/04c_curvas_curso.py
 python scripts/06_variables.py        # anexo: búsqueda de variables con validación temporal
 python scripts/07_anexo_prueba.py     # anexo: lectura posterior de la prueba
+python scripts/20_optimizacion.py     # anexo: regla afinada, Lasso/Elastic Net y búsqueda aleatoria de XGBoost (días 1-120)
+python scripts/21_optimizacion_prueba.py  # anexo: lectura posterior de la prueba (corre una sola vez)
+python scripts/22_shap.py             # anexo: explicaciones SHAP del modelo oficial en P2
 python scripts/13_hiperparametros.py  # anexo: ajuste de hiperparámetros con validación temporal (días 1-120)
 python scripts/14_hiperparametros_prueba.py  # anexo: lectura posterior de la prueba con los hiperparámetros ajustados
 python scripts/15_auditoria_vesta.py  # anexo: ¿las columnas de Vesta usan información futura? (días 1-120)
