@@ -1,0 +1,141 @@
+{
+ "plataforma": "macOS-26.3-arm64-arm-64bit",
+ "hilos": 8,
+ "versiones": {
+  "xgboost": "2.1.1"
+ },
+ "version2": {
+  "conjunto": "F4",
+  "semillas": [
+   0,
+   1,
+   2
+  ],
+  "vida_media": null,
+  "semanal": true,
+  "params": {
+   "learning_rate": 0.05,
+   "max_depth": 8,
+   "min_child_weight": 1.0,
+   "subsample": 0.8,
+   "colsample_bytree": 0.5,
+   "reg_lambda": 1.0
+  },
+  "arboles": 600
+ },
+ "cupo": 60,
+ "semana": {
+  "dias": [
+   173,
+   179
+  ],
+  "modelo": {
+   "opera_desde_dia": 173,
+   "aprende_de_dias": [
+    1,
+    142
+   ],
+   "pagos": 477397,
+   "fraudes": 16824,
+   "columnas": 3000
+  },
+  "segundos_entrenar": 289,
+  "noches": [
+   {
+    "dia": 173,
+    "pagos": 2866,
+    "fraudes": 142,
+    "usd_fraude": 21800.76,
+    "en_cola": 60,
+    "fraudes_en_cola": 26,
+    "usd_en_cola": 8868.74
+   },
+   {
+    "dia": 174,
+    "pagos": 2837,
+    "fraudes": 87,
+    "usd_fraude": 14819.91,
+    "en_cola": 60,
+    "fraudes_en_cola": 40,
+    "usd_en_cola": 9618.2
+   },
+   {
+    "dia": 175,
+    "pagos": 2683,
+    "fraudes": 108,
+    "usd_fraude": 18300.08,
+    "en_cola": 60,
+    "fraudes_en_cola": 28,
+    "usd_en_cola": 9635.63
+   },
+   {
+    "dia": 176,
+    "pagos": 3032,
+    "fraudes": 145,
+    "usd_fraude": 22075.16,
+    "en_cola": 60,
+    "fraudes_en_cola": 34,
+    "usd_en_cola": 13957.16
+   },
+   {
+    "dia": 177,
+    "pagos": 2364,
+    "fraudes": 109,
+    "usd_fraude": 14441.2,
+    "en_cola": 60,
+    "fraudes_en_cola": 28,
+    "usd_en_cola": 8056.08
+   },
+   {
+    "dia": 178,
+    "pagos": 2068,
+    "fraudes": 88,
+    "usd_fraude": 15779.98,
+    "en_cola": 60,
+    "fraudes_en_cola": 21,
+    "usd_en_cola": 10921.75
+   },
+   {
+    "dia": 179,
+    "pagos": 2177,
+    "fraudes": 66,
+    "usd_fraude": 17596.85,
+    "en_cola": 60,
+    "fraudes_en_cola": 17,
+    "usd_en_cola": 12855.76
+   }
+  ],
+  "total": {
+   "pagos": 18027,
+   "fraudes": 745,
+   "usd_fraude": 124813.94,
+   "en_cola": 420,
+   "fraudes_en_cola": 194,
+   "usd_en_cola": 73913.32
+  },
+  "coincide_con_18": true
+ },
+ "final": {
+  "modelo": {
+   "opera_desde_dia": 183,
+   "aprende_de_dias": [
+    1,
+    152
+   ],
+   "pagos": 505110,
+   "fraudes": 17669,
+   "columnas": 3067
+  },
+  "segundos_entrenar": 254,
+  "carpeta": "modelos/version2",
+  "archivos": {
+   "diseno.joblib": "f79ae7d276668d78d0e47bf3bb9f07087a24f1d270b714655013b84032ff4d7b",
+   "ficha.json": "7109ff9e018fa06c86b6356553b7c52367c657d5b30ef640d237faffa06d1977",
+   "xgboost_semilla0.ubj": "b78623e8027af90122fc57fe029fbd03f70a935d40b95bfa0d1efa2d934e99e1",
+   "xgboost_semilla1.ubj": "8b137837678f25444f355a76e575465d40c8f4cf996bb60d5728950111f4f7f7",
+   "xgboost_semilla2.ubj": "6b159a4ae6f3bc6eeea1864b05d1ac300752b0cc89807104d55c67be88e6c67a"
+  },
+  "reabre_igual": true
+ },
+ "segundos": 562
+}

@@ -74,6 +74,17 @@ si mejores variables agregaban dinero. Tres grupos nuevos subieron 6.1% en las v
 días de confirmación, que la búsqueda no usó, el modelo con esas variables llevó 5.3% menos que F3. F3 se
 mantiene y el veredicto no cambia (sección 6).
 
+**Versión 2: el modelo que entregamos.** Tres estudios posteriores, con diseño registrado en git antes de correr,
+mejoran el modelo sin tocar el veredicto. Ajustar los hiperparámetros no sube el dinero en la prueba, ni con una semilla ni con
+varias promediadas: los del protocolo se quedan (sección 4.7). Las 367 columnas de Vesta, excluidas porque no se
+sabía cuándo se calculan, pasaron una auditoría temporal sin información futura (sección 4.8). Reentrenar cada
+semana, como promete el despliegue, también agrega dinero. **La versión 2 (F4, promedio de tres semillas y
+reentrenamiento semanal) lleva 12.7% y 8.9% más dinero que el modelo oficial en los dos meses de prueba**, con
+intervalos fuera de cero y ventaja en los cuatro bloques (sección 4.9). Está implementada:
+`scripts/19_modelo_final.py` la entrena cada semana con los pagos que ya tienen etiqueta y arma la cola de cada noche
+(sección 7). Como se diseñó después de abrir la prueba, su ventaja no es confirmatoria; la prueba congelada confirmó
+el modelo oficial.
+
 **Recomendación.** Ordenar la cola con el modelo y medir el efectivo recuperado con un piloto pareado de dos a
 cuatro semanas: cada día se arman la cola actual y la del modelo, y las 60 revisiones se reparten entre las dos.
 Asignar días al azar a una cola o a la otra durante un mes detectaría la ventaja solo 38% de las veces (sección 7).
@@ -304,7 +315,7 @@ un contracargo puede tardar semanas en llegar. Todas las decisiones se tomaron c
   diseño.
 - **Flexibles, sobre F2 y F3.** Árbol CART de profundidad 3, bosque aleatorio, XGBoost, XGBoost ponderado por
   monto, red MLP y ensamble XGBoost + bosque. Hiperparámetros fijos, escritos antes del torneo (XGBoost: 600
-  árboles, profundidad 8, tasa de aprendizaje 0.05).
+  árboles, profundidad 8, tasa de aprendizaje 0.05); su ajuste posterior está en la sección 4.7.
 - **Otros.** Bosque de aislamiento como política no supervisada; XGBoost sobre F1 y F4 para la ablación; oráculo
   como techo.
 
@@ -356,7 +367,8 @@ Con el mismo XGBoost, en miles de dólares:
 
 El historial por tarjeta agrega poco; el del cliente agrega 21 mil dólares. Las columnas opacas agregarían 71 mil
 más, pero la descripción pública no dice en qué momento se calculan, y una variable que puede contener
-información posterior al pago no es defendible en producción. Quedaron fuera antes de la prueba.
+información posterior al pago no es defendible en producción. Quedaron fuera antes de la prueba. Una auditoría
+posterior no encontró información futura en ellas (sección 4.8).
 
 ![Figura 8](figuras/ablacion.svg)
 *Figura 8. Dólares en desarrollo al agregar conjuntos de variables al mismo XGBoost; los rombos corresponden a la logística.*
@@ -387,6 +399,112 @@ mil). El historial de la tarjeta aporta cerca de cero porque el del cliente ya c
 **Controles en D2.** El modelo lleva 264.2 mil dólares a la cola; con las etiquetas permutadas, 117.3 mil (menos
 que ordenar por monto, 171.0 mil); revisar al azar, 12.3 mil. El árbol de profundidad 3 ofrece reglas legibles y
 lleva 159.9 mil. El bosque de aislamiento queda abajo: la rareza por sí sola no identifica fraude.
+
+### 4.7 Optimización de hiperparámetros
+
+En el torneo, los hiperparámetros de los modelos flexibles quedaron fijos antes de correrlo; solo la penalización de la
+logística se eligió por dólares (sección 4.5). La rejilla de la sección 6 se corrió con variables nuevas, no con F3.
+Para no tocar la prueba congelada, el ajuste del modelo final se hizo después, con un diseño registrado en git antes
+de correr (`docs/anexo_hiperparametros.md`, `scripts/13_hiperparametros.py` y `14_hiperparametros_prueba.py`):
+
+- **XGBoost con F3:** búsqueda bayesiana con Optuna (muestreador TPE) de 60 combinaciones de tasa de aprendizaje,
+  profundidad, peso mínimo por hoja, submuestreo de filas y de columnas y regularización L2, en las tres ventanas de la
+  sección 6 (días 61–105). El número de árboles se elige por dólares en diez cortes de cada modelo.
+- **Bosque y red:** rejillas pequeñas en las mismas ventanas.
+- **Confirmación** en los días 106–120 y una sola lectura posterior de la prueba. Todo se compara contra el protocolo
+  entrenado en la misma máquina, porque los dólares cambian con la plataforma.
+
+Ventaja de cada modelo ajustado sobre su versión del protocolo (dólares de fraude en la cola de 60):
+
+| Modelo | Búsqueda (días 61–105) | Confirmación (días 106–120) | Prueba P1 | Prueba P2 |
+|---|---:|---|---|---|
+| XGBoost | +3.4% | **+6.0%** (+2.1% a +10.6%) | **+0.1%** (−3.5% a +3.2%) | **+0.1%** (−4.5% a +4.7%) |
+| Bosque aleatorio | +6.4% | +2.7% (−3.0% a +8.5%) | +2.8% (−1.5% a +6.8%) | −0.2% (−2.2% a +2.1%) |
+| Red | +14.8% | −30.1% (−43.9% a −14.4%) | +6.8% (−2.3% a +15.7%) | −5.4% (−13.1% a +2.9%) |
+
+- **XGBoost ajustado** (profundidad 12, 22% de las columnas, L2 = 96, tasa 0.037, 815 árboles) pasa la regla en la
+  búsqueda y se confirma en 15 días, pero no se repite en los 62 días de la prueba. Con los parámetros del protocolo,
+  el mejor número de árboles por dólares es 600, el mismo del protocolo.
+- **El orden del torneo no cambia:** el bosque ajustado queda 7.9% y 6.7% debajo de XGBoost ajustado en la prueba, y
+  la red, 29% debajo.
+- **Repetición con semillas promediadas.** Con la misma configuración, la semilla sola mueve el dinero de 4% a 5%
+  por mes, más que la ventaja de la mejor combinación. La búsqueda se repitió promediando cada combinación en varias
+  semillas (`scripts/17_hiperparametros_semillas.py`, `docs/anexo_version2.md`). Con F3, la mejor gana 4.9% en la
+  búsqueda y se encoge a +1.3% (−2.3% a +5.0%) en la confirmación; con F4, +1.9% y +0.5% (−2.8% a +5.7%). Ninguna se
+  confirma: buena parte del +6.0% del primer ajuste era la semilla.
+- **Conclusión:** los hiperparámetros del protocolo se quedan; ya estaban cerca de su óptimo para la métrica de la
+  decisión. La mejora del modelo está en las variables (sección 4.8) y en el proceso (sección 4.9).
+
+### 4.8 Columnas de Vesta: auditoría temporal y versión 2
+
+Las 367 columnas de Vesta quedaron fuera porque no se sabía cuándo se calculan (sección 4.4). Después de la prueba se
+auditaron con los días 1–120 (`scripts/15_auditoria_vesta.py`, `docs/anexo_columnas_vesta.md`), con tres pruebas:
+
+| Prueba | Qué detecta | Resultado |
+|---|---|---|
+| Tarjeta nueva, sin etiquetas | En el primer pago de 119,236 tarjetas dadas de alta ese día, ¿la columna predice cuántos pagos hará el cliente después? | Ninguna C ni V pasa de 0.094 de correlación; la hora del día, un dato del presente, da 0.206. La única D por encima de 0.2 es D9, que es la hora del día (correlación 0.998) |
+| Reloj de las D, sin etiquetas | ¿La D cuenta días desde un evento pasado? | D1 y D2 avanzan con el calendario en 100% y 99% de los pares; D3 sigue a la brecha con el pago anterior (0.95), no con el siguiente (0.44); D2 y D3 no existen en el primer pago de una tarjeta nueva |
+| Separación, con etiquetas | ¿Alguna columna separa el fraude casi perfecto por sí sola? | El AUC más alto de una columna sola es 0.746 |
+
+La auditoría descarta las fugas temporales comunes: columnas calculadas al final del periodo, conteos que incluyen
+pagos futuros o relojes que miran hacia adelante. No demuestra que Vesta las calcule en tiempo real, y algunas V
+podrían resumir el historial de contracargos de la cuenta. Con esa advertencia, el rendimiento ya medido es
+consistente:
+
+| Bloque | F3 (miles de USD) | F4 (miles de USD) | Cambio | Precisión de la cola F3 → F4 |
+|---|---:|---:|---:|---|
+| Desarrollo D1 (días 61–90) | 183.7 | 219.7 | +19.6% | |
+| Desarrollo D2 (días 91–120) | 264.2 | 299.0 | +13.2% | |
+| Prueba P1 (días 121–151) | 211.4 | 229.2 | +8.4% | 33% → 46% |
+| Prueba P2 (días 152–182) | 226.7 | 246.7 | +8.8% | 28% → 41% |
+
+En la prueba, el intervalo pareado de F3 contra F4 queda entero bajo cero en los dos meses (−14.7% a −0.7% y −13.9% a
+−2.0%). **Se recomienda F4 como base de la versión 2 del modelo** (sección 4.9), con los hiperparámetros del protocolo.
+Ningún bloque es nuevo para F4, así que la recomendación descansa en la auditoría y en la consistencia de los cuatro
+bloques: antes de adoptarla hay que preguntar a Vesta cuándo calcula cada grupo y medirla en el piloto contra F3, con
+F3 como respaldo.
+
+### 4.9 Versión 2: semillas, recencia y reentrenamiento semanal
+
+El despliegue promete reentrenar cada semana, pero en la prueba cada mes usó un modelo de 31 a 61 días de edad. Un
+estudio posterior, con diseño y reglas registrados en git antes de correr (`docs/anexo_version2.md`,
+`scripts/16_proceso.py` y `18_version2.py`), mide tres mejoras del proceso. Cada una se prueba sobre la anterior y se
+decide con D1 y D2:
+
+- **Promedio de semillas** (cinco con F3, tres con F4): se adopta si no pierde más de 1% contra la semilla 0.
+- **Peso por recencia** (la mitad cada 30, 60 o 120 días hacia atrás): la mejor vida media se adopta si sube al menos
+  1% y en los dos bloques.
+- **Reentrenamiento cada 7 días** con los pagos de 30 días o más: la misma regla.
+
+En desarrollo, la ganancia es sobre la etapa anterior; en la prueba, la ventaja es sobre la semilla 0:
+
+| Mejora | F3: desarrollo | F3: prueba P1 / P2 | F4: desarrollo | F4: prueba P1 / P2 |
+|---|---|---|---|---|
+| Promedio de semillas | +0.6%, se adopta | −0.2% / −0.2% | +0.2%, se adopta | +0.5% / +1.2% |
+| Recencia | 30 días, +1.3%, se adopta | −1.8% / +0.5% | 120 días, −0.4%, no se adopta | +0.4% / +2.3% |
+| Reentrenamiento semanal | +3.6%, se adopta | +3.7% / +1.3% | +5.5%, se adopta | +6.9% / +1.5% |
+
+La versión 2 junta sobre F4 lo que se adoptó en desarrollo y además sube en P1 y en P2: **F4, promedio de tres
+semillas y reentrenamiento semanal**, con los hiperparámetros del protocolo. Se mide contra el modelo oficial,
+entrenado en la misma corrida (miles de dólares en la cola de 60):
+
+| Bloque | Mejor regla | Oficial (XGBoost F3) | F4 con el protocolo | **Versión 2** | Versión 2 vs oficial | Versión 2 vs F4 con el protocolo |
+|---|---:|---:|---:|---:|---|---|
+| D1 (días 61–90) | 73.3 | 181.3 | 224.2 | **237.6** | +31.0% (+19.4% a +45.0%) | +6.0% (+0.9% a +12.8%) |
+| D2 (días 91–120) | 201.5 | 276.9 | 296.6 | **318.0** | +14.8% (+10.4% a +20.3%) | +7.2% (+1.5% a +13.3%) |
+| P1 (días 121–151) | 162.6 | 217.6 | 229.6 | **245.3** | +12.7% (+4.8% a +21.3%) | +6.9% (+3.4% a +10.4%) |
+| P2 (días 152–182) | 138.7 | 230.3 | 246.9 | **250.7** | +8.9% (+3.7% a +15.4%) | +1.5% (−0.2% a +3.7%) |
+
+- **En los dos meses de prueba** la versión 2 lleva 496.0 mil dólares contra 447.9 mil del oficial: +10.7%, unos 48
+  mil dólares más con las mismas revisiones. Gana 26 de 31 días en P1 y 24 de 31 en P2.
+- **El reentrenamiento semanal es la mejora más consistente**: es la única que sube con los dos conjuntos, en
+  desarrollo y en los dos meses. La recencia no sirve. El promedio de semillas aporta estabilidad más que dinero: con
+  F3, las cinco semillas van de 211.1 a 217.9 mil dólares en P1.
+- **No es confirmatorio.** D1 y D2 eligieron las mejoras y la prueba ya se había leído; el veredicto del protocolo es
+  sobre el modelo oficial, XGBoost con F3. La versión 2 es el modelo que entregamos y queda implementada (sección 7).
+- **Comparaciones dentro de la misma corrida.** Los dólares cambian con la máquina y, en D1 y D2, con hasta qué día se
+  cargan los datos: la media previa del monto se redondea distinto en el undécimo decimal, lo que basta para cambiar
+  los árboles como una semilla. No es fuga; el anexo lo documenta.
 
 ## 5. Evaluación en los dos meses de prueba
 
@@ -592,7 +710,8 @@ sospechoso. Más de 220 mil dólares al mes no los revisa ninguna de las dos.
 ### 5.10 Diagnósticos de la prueba que no son condición
 
 - **Columnas opacas (F4).** XGBoost con F4 llevaría 229.2 y 246.7 mil dólares, 8.4% y 8.8% más que F3. La
-  decisión de excluirlas se tomó antes y no cambia.
+  decisión de excluirlas se tomó antes y no cambia el veredicto; la sección 4.8 las audita y la 4.9 las usa en la
+  versión 2.
 - **Ensamble.** XGBoost + bosque lleva 210.9 y 230.2 mil dólares, prácticamente igual que XGBoost solo; su
   complejidad adicional no se justifica.
 - **Bosque de aislamiento.** 125.5 y 125.9 mil dólares, por debajo de la regla.
@@ -683,8 +802,8 @@ evaluar cambios futuros al modelo.
 
 | Etapa | Cuándo | Qué se hace |
 |---|---|---|
-| Operación | Cada noche | Se puntúan los pagos del día y los 60 con mayor fraude esperado pasan a la cola. La decisión sobre cada pago sigue siendo del equipo |
-| Reentrenamiento | Cada semana | Con los pagos de más de 30 días, que ya tienen etiqueta |
+| Operación | Cada noche | La versión 2 puntúa los pagos del día y los 60 con mayor fraude esperado pasan a la cola. La decisión sobre cada pago sigue siendo del equipo |
+| Reentrenamiento | Cada semana | `scripts/19_modelo_final.py` entrena la versión 2 con los pagos de 30 días o más, que ya tienen etiqueta, y la guarda |
 | Piloto | Primeras dos a cuatro semanas | Cada día se arman las dos colas, la actual y la del modelo, y las 60 revisiones se reparten 30 y 30. La comparación es dentro del mismo día y mide el efectivo recuperado |
 | Monitoreo | Cada semana | Dólares por revisión, precisión, monto medio de la cola y mezcla de productos |
 | Control | Después del piloto | Unos pocos lugares de la cola (por ejemplo, 5 de 60) siguen saliendo de la regla |
@@ -714,6 +833,27 @@ vería con un mes de retraso.
 
 **Cambios al modelo.** Cualquier variable o hiperparámetro nuevo pasa por el procedimiento de la sección 6:
 validación temporal con origen móvil, barra fijada antes y un bloque de confirmación que la búsqueda no usa.
+La versión 2 (sección 4.9) pasó ese procedimiento con reglas registradas antes de correr.
+
+**Implementación: el modelo que entregamos es la versión 2.** `scripts/19_modelo_final.py` hace el ciclo de la tabla:
+
+- **Entrena cada semana.** F4, tres semillas y los hiperparámetros del protocolo, con todos los pagos de 30 días o
+  más. En una laptop con 8 GB tarda unos 5 minutos.
+- **Guarda el modelo y lo vuelve a abrir.** Son 11 MB en `modelos/`, fuera del repositorio. El script comprueba que
+  el modelo abierto da las mismas probabilidades que el recién entrenado.
+- **Arma la cola de cada noche** con la misma regla de selección que la evaluación.
+
+Se corrió dos veces:
+
+| Modelo | Aprende de | Pagos | Fraudes | Entrenamiento |
+|---|---|---:|---:|---:|
+| Opera los días 173 a 179 | Días 1–142 | 477,397 | 16,824 | 4.8 min |
+| Opera desde el día 183, después de los datos | Días 1–152 | 505,110 | 17,669 | 4.2 min |
+
+En la semana 173–179, las siete colas suman 420 pagos: 194 son fraude (46%) y llevan 73.9 mil de los 124.8 mil USD de
+fraude de la semana (59%). Son exactamente los dólares que midió la evaluación de la sección 4.9 en esos días, así que
+el modelo en operación es el mismo que se evaluó. En operación necesita que Vesta entregue sus columnas al cierre de
+cada día; la auditoría (sección 4.8) no encontró información futura en ellas.
 
 ## 8. Limitaciones
 
@@ -753,6 +893,9 @@ validación temporal con origen móvil, barra fijada antes y un bloque de confir
 | Importancia por permutación | Sección 4.6 |
 | Validación temporal, bootstrap pareado | Secciones 4.1 y 5.2 |
 | Validación cruzada temporal, selección hacia adelante, rejilla con parada temprana, curva de aprendizaje | Sección 6 |
+| Búsqueda bayesiana de hiperparámetros (Optuna), número de árboles elegido por dólares | Sección 4.7 |
+| Auditoría de fuga temporal: disponibilidad de cada variable al momento de decidir | Sección 4.8 |
+| Ensamble por promedio de semillas, ponderación por recencia, reentrenamiento con ventana móvil | Sección 4.9 |
 
 ## 10. Reproducibilidad
 
@@ -766,6 +909,15 @@ python scripts/04b_lecciones.py       # costos, calibración, regularización
 python scripts/04c_curvas_curso.py    # métricas y curvas del curso
 python scripts/06_variables.py        # anexo: búsqueda de variables (días 1-120)
 python scripts/07_anexo_prueba.py     # anexo: lectura posterior de la prueba
+python scripts/13_hiperparametros.py  # anexo: ajuste de hiperparámetros (días 1-120)
+python scripts/14_hiperparametros_prueba.py  # anexo: lectura posterior de la prueba con el ajuste
+python scripts/15_auditoria_vesta.py  # anexo: auditoría temporal de las columnas de Vesta (días 1-120)
+python scripts/16_proceso.py --conjunto F3   # versión 2: semillas, recencia y reentrenamiento semanal
+python scripts/16_proceso.py --conjunto F4
+python scripts/17_hiperparametros_semillas.py --conjunto F3   # versión 2: hiperparámetros con semillas promediadas
+python scripts/17_hiperparametros_semillas.py --conjunto F4
+python scripts/18_version2.py         # versión 2 contra el modelo oficial
+python scripts/19_modelo_final.py     # modelo final: entrena la versión 2, la guarda y arma la cola de cada noche
 python scripts/05_presentacion.py --pdf
 python scripts/08_cuaderno.py         # cuaderno ejecutado
 python scripts/09_reporte.py --pdf    # este reporte
@@ -779,6 +931,10 @@ python scripts/12_piloto.py           # despliegue: potencia del piloto
 - `docs/criterio_desarrollo.md` es la regla de selección, escrita antes del torneo.
 - `docs/anexo_variables.md` es el diseño de la búsqueda de variables, escrito antes de correrla, con su
   resultado.
+- `docs/anexo_hiperparametros.md` es el diseño del ajuste de hiperparámetros, registrado en git antes de correrlo,
+  con su resultado. `docs/anexo_columnas_vesta.md` es la auditoría de las columnas de Vesta.
+- `docs/anexo_version2.md` es el diseño de la versión 2, registrado en git con las huellas de sus scripts antes de
+  correrla, con su resultado.
 - Los resultados de cada paso están en `resultados/`. Los puntajes por pago de la prueba y del anexo se guardan
   con los datos procesados, fuera del repositorio.
 - Las versiones de los paquetes están fijadas en `pyproject.toml` (Python 3.12).

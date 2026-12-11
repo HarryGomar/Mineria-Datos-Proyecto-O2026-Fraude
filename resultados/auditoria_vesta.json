@@ -1,0 +1,3725 @@
+{
+ "dias": [
+  1,
+  120
+ ],
+ "pagos": 414542,
+ "clientes": 164985,
+ "tarjetas_nuevas": {
+  "primeros_pagos": 119236,
+  "vuelve_a_pagar": 0.37077728202891747,
+  "dias_adelante_minimos": 7
+ },
+ "referencias": {
+  "monto (presente)": {
+   "rho_futuros": -0.03487286586420852,
+   "auc": 0.5002625601602643
+  },
+  "hora del día (presente)": {
+   "rho_futuros": -0.20552790439657373,
+   "auc": 0.5086221643405417
+  }
+ },
+ "resumen": {
+  "C": {
+   "columnas": 14,
+   "rho_futuros_mediana": 0.0740490261177745,
+   "rho_futuros_max": 0.09439658245418886,
+   "rho_futuros_max_col": "C1",
+   "auc_mediana": 0.6308222287265901,
+   "auc_max": 0.684427325609474,
+   "auc_max_col": "C4"
+  },
+  "D": {
+   "columnas": 14,
+   "rho_futuros_mediana": 0.05581361170622194,
+   "rho_futuros_max": 0.22335168622694576,
+   "rho_futuros_max_col": "D9",
+   "auc_mediana": 0.5981898035683563,
+   "auc_max": 0.7460404001925329,
+   "auc_max_col": "D5"
+  },
+  "V": {
+   "columnas": 339,
+   "rho_futuros_mediana": 0.015661295218036515,
+   "rho_futuros_max": 0.09155755567817402,
+   "rho_futuros_max_col": "V302",
+   "auc_mediana": 0.5667779084504044,
+   "auc_max": 0.7431497602135033,
+   "auc_max_col": "V258"
+  }
+ },
+ "columnas": {
+  "D2": {
+   "con_dato": 0.5010252278418109,
+   "con_dato_tarjeta_nueva": 0.0005954577476601026,
+   "rho_futuros": null,
+   "auc": 0.7024566065734398,
+   "avanza_con_reloj": 0.9935440767959492,
+   "rho_atras": 0.3690938066311018,
+   "rho_adelante": 0.30950007513535216,
+   "rho_hora": -0.01777800338683367
+  },
+  "D3": {
+   "con_dato": 0.5291212953090398,
+   "con_dato_tarjeta_nueva": 0.0022140964138347478,
+   "rho_futuros": null,
+   "auc": 0.7029874057221714,
+   "avanza_con_reloj": 0.24533840827647643,
+   "rho_atras": 0.9518188635368707,
+   "rho_adelante": 0.43684797319484614,
+   "rho_hora": -0.013241587841681798
+  },
+  "D4": {
+   "con_dato": 0.7046523633310979,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.06879522722240237,
+   "auc": 0.5784765055351309,
+   "avanza_con_reloj": 0.799187401121818,
+   "rho_atras": 0.4551091253561284,
+   "rho_adelante": 0.3804560873509124,
+   "rho_hora": -0.008549131412073684
+  },
+  "D5": {
+   "con_dato": 0.45864592731255216,
+   "con_dato_tarjeta_nueva": 0.16060585729142204,
+   "rho_futuros": -0.03127224445821541,
+   "auc": 0.7460404001925329,
+   "avanza_con_reloj": 0.23005611124664552,
+   "rho_atras": 0.7298464829984229,
+   "rho_adelante": 0.37330001646048644,
+   "rho_hora": -0.008268812773321359
+  },
+  "D6": {
+   "con_dato": 0.12714031388858066,
+   "con_dato_tarjeta_nueva": 0.10480056358817806,
+   "rho_futuros": 0.003077339199437947,
+   "auc": 0.5302695891118601,
+   "avanza_con_reloj": 0.7878355142365867,
+   "rho_atras": 0.25750374399258424,
+   "rho_adelante": 0.204151415692561,
+   "rho_hora": 0.019859966038497417
+  },
+  "D7": {
+   "con_dato": 0.06466172305821846,
+   "con_dato_tarjeta_nueva": 0.025772417726190076,
+   "rho_futuros": -0.04887264582349444,
+   "auc": 0.6531407499238628,
+   "avanza_con_reloj": 0.5269018142178619,
+   "rho_atras": 0.6130051856412052,
+   "rho_adelante": 0.2987897466833143,
+   "rho_hora": 0.014169258484288119
+  },
+  "D8": {
+   "con_dato": 0.13578358767024812,
+   "con_dato_tarjeta_nueva": 0.16398570901405615,
+   "rho_futuros": -0.07924580340302914,
+   "auc": 0.6838192481935422,
+   "avanza_con_reloj": 0.7598324650117478,
+   "rho_atras": 0.32568530617080166,
+   "rho_adelante": 0.17182717575204734,
+   "rho_hora": 0.11219505237131178
+  },
+  "D9": {
+   "con_dato": 0.13578358767024812,
+   "con_dato_tarjeta_nueva": 0.16398570901405615,
+   "rho_futuros": -0.22335168622694576,
+   "auc": 0.5213035785711848,
+   "avanza_con_reloj": 0.8047297987537031,
+   "rho_atras": 0.04486201573061573,
+   "rho_adelante": -0.023260104345050703,
+   "rho_hora": 0.9982673057100098
+  },
+  "D10": {
+   "con_dato": 0.8522465757390083,
+   "con_dato_tarjeta_nueva": 0.7143396289711161,
+   "rho_futuros": 0.06275457758894944,
+   "auc": 0.6229156157555684,
+   "avanza_con_reloj": 0.8216386679262677,
+   "rho_atras": 0.46007885047963737,
+   "rho_adelante": 0.3825824681602139,
+   "rho_hora": -0.005236266882758384
+  },
+  "D11": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.090259311236471,
+   "auc": 0.5556252682458669,
+   "avanza_con_reloj": 0.8085560671931675,
+   "rho_atras": 0.3394206323077068,
+   "rho_adelante": 0.2578884190281522,
+   "rho_hora": -0.03676129644905152
+  },
+  "D12": {
+   "con_dato": 0.11438889183725653,
+   "con_dato_tarjeta_nueva": 0.08790130497500755,
+   "rho_futuros": 0.03189551417888472,
+   "auc": 0.5486796582992937,
+   "avanza_con_reloj": 0.7744154895275207,
+   "rho_atras": 0.2063180650400366,
+   "rho_adelante": 0.15517718690744095,
+   "rho_hora": 0.02480299931660828
+  },
+  "D13": {
+   "con_dato": 0.10654408962179948,
+   "con_dato_tarjeta_nueva": 0.08480660203294307,
+   "rho_futuros": -0.0006324573885171256,
+   "auc": 0.500974152688343,
+   "avanza_con_reloj": 0.8335067264573991,
+   "rho_atras": 0.20280663152032555,
+   "rho_adelante": 0.15295242520051447,
+   "rho_hora": 0.022555078437484673
+  },
+  "D14": {
+   "con_dato": 0.10870068654080889,
+   "con_dato_tarjeta_nueva": 0.10276258847998926,
+   "rho_futuros": -0.01106889947629846,
+   "auc": 0.5668608760359986,
+   "avanza_con_reloj": 0.7055619388059067,
+   "rho_atras": 0.07268073085752168,
+   "rho_adelante": 0.05410496275485849,
+   "rho_hora": 0.022598072512940874
+  },
+  "D15": {
+   "con_dato": 0.8349913880861288,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.07554679265862242,
+   "auc": 0.6179031016015817,
+   "avanza_con_reloj": 0.8648483394712458,
+   "rho_atras": 0.4653399920238351,
+   "rho_adelante": 0.38870617136314045,
+   "rho_hora": -0.00885265490759681
+  },
+  "C1": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.09439658245418886,
+   "auc": 0.6171522697845981,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C2": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.08512991537351056,
+   "auc": 0.6322612324163717,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C3": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.028198815831190216,
+   "auc": 0.5021360847322862,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C4": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.06129463795252806,
+   "auc": 0.684427325609474,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C5": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.06827799107800539,
+   "auc": 0.641306236322075,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C6": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.039103428648973336,
+   "auc": 0.5785125719941719,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C7": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.07982006115754361,
+   "auc": 0.6430739589089735,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C8": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.083913039748855,
+   "auc": 0.6789336843397087,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C9": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.08351444186450312,
+   "auc": 0.6293832250368084,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C10": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.08672376690949217,
+   "auc": 0.6741149722702942,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C11": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.06754778172651692,
+   "auc": 0.6071216115720341,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C12": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.0808409414197108,
+   "auc": 0.6565668119480065,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C13": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.021911554594966347,
+   "auc": 0.6099584328426251,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "C14": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.031996866429578136,
+   "auc": 0.5882602377173456,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V1": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.006193588719139749,
+   "auc": 0.5000189479040911,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V2": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.016539816167035554,
+   "auc": 0.512352226052055,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V3": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.023495823537692282,
+   "auc": 0.5407647205760465,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V4": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": -0.04090496485601365,
+   "auc": 0.5186371420589171,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V5": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": -0.03604253585178507,
+   "auc": 0.5456645565627319,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V6": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": -0.003979119302604243,
+   "auc": 0.5044064800676501,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V7": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.007660307811994306,
+   "auc": 0.5204293234867855,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V8": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.012200398797138787,
+   "auc": 0.5080542401211787,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V9": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.015509634443125295,
+   "auc": 0.5270782582247758,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V10": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.025619649676152864,
+   "auc": 0.6477900499188294,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V11": {
+   "con_dato": 0.45474764921286626,
+   "con_dato_tarjeta_nueva": 0.40054178268308227,
+   "rho_futuros": 0.02629808491363582,
+   "auc": 0.6480988162335257,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V12": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.03944488838689551,
+   "auc": 0.5725800016685315,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V13": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.03473968831515818,
+   "auc": 0.5710679537903974,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V14": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.010147917795912231,
+   "auc": 0.5001167624530746,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V15": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.05654001456188866,
+   "auc": 0.6593234658252105,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V16": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.05626051233782059,
+   "auc": 0.6593325425171354,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V17": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.029780811220136608,
+   "auc": 0.6572882389174692,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V18": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.029911743026649902,
+   "auc": 0.6575548338195593,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V19": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.03600717301410825,
+   "auc": 0.5293934591208465,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V20": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.030637178071117557,
+   "auc": 0.5358482254909256,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V21": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.030053303378867302,
+   "auc": 0.6542685878866922,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V22": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.030142708709947136,
+   "auc": 0.6544143563334661,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V23": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.015661295218036515,
+   "auc": 0.546755817769813,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V24": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 5.133340655854479e-05,
+   "auc": 0.5480930832185268,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V25": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.012298073671760772,
+   "auc": 0.5004124318790488,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V26": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.008759911597862517,
+   "auc": 0.5057817275542789,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V27": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.009423487157279663,
+   "auc": 0.5003908811955402,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V28": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": -0.009423487157279663,
+   "auc": 0.5003938091445704,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V29": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.009599902616584884,
+   "auc": 0.6542162334467823,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V30": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.01071468675910682,
+   "auc": 0.6550704558356876,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V31": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.03538015419231109,
+   "auc": 0.6565841714064824,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V32": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.03515243035810674,
+   "auc": 0.656714775334157,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V33": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.054596085847305,
+   "auc": 0.6680602457858226,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V34": {
+   "con_dato": 0.8521790313164891,
+   "con_dato_tarjeta_nueva": 0.7143228555134356,
+   "rho_futuros": 0.05481381923135828,
+   "auc": 0.671097398851624,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V35": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": -0.04825555371367742,
+   "auc": 0.594420149083255,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V36": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": -0.04440990162080125,
+   "auc": 0.5903652674369342,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V37": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.024505111732761212,
+   "auc": 0.6015458376027177,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V38": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.031038393680050954,
+   "auc": 0.625386573863941,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V39": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.04475604580042191,
+   "auc": 0.6765351640334558,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V40": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.04496747151201545,
+   "auc": 0.6794286442833117,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V41": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.013838506284308005,
+   "auc": 0.5002492434922172,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V42": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.044440868192251015,
+   "auc": 0.6701975112583796,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V43": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.04475566652932256,
+   "auc": 0.6727008503214217,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V44": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.005015277907255641,
+   "auc": 0.6193533076469462,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V45": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.01734713820792213,
+   "auc": 0.6338229455187465,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V46": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.01427726519997369,
+   "auc": 0.5437419322665433,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V47": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.0207481350634147,
+   "auc": 0.568504429743806,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V48": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.010522797839357802,
+   "auc": 0.654849724924349,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V49": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.011465047354807393,
+   "auc": 0.6546374873526322,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V50": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.0505111830151756,
+   "auc": 0.6763988637445024,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V51": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.07068554847458906,
+   "auc": 0.6928894001973748,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V52": {
+   "con_dato": 0.7045824066077744,
+   "con_dato_tarjeta_nueva": 0.6125750612231206,
+   "rho_futuros": 0.07073778789101486,
+   "auc": 0.6978603739247038,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V53": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.04852267672520681,
+   "auc": 0.5642236737573898,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V54": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.04855190972426296,
+   "auc": 0.5579310933750103,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V55": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.005029326560200761,
+   "auc": 0.5397041750617185,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V56": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.0059549061783204975,
+   "auc": 0.5633089310613816,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V57": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.05734817393779513,
+   "auc": 0.6511481450414344,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V58": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.05734817393779513,
+   "auc": 0.6532364601591036,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V59": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.04340457810363005,
+   "auc": 0.645569024145204,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V60": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.04340038212890304,
+   "auc": 0.6484674962962722,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V61": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.04085760016939259,
+   "auc": 0.5555107277082755,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V62": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.04079279679350752,
+   "auc": 0.5730338812671906,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V63": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.043497030370377956,
+   "auc": 0.6432257328848189,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V64": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.043488655207448226,
+   "auc": 0.6458996401822225,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V65": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.006431119637639132,
+   "auc": 0.5000875100758935,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V66": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.018263734689920933,
+   "auc": 0.5212589966039937,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V67": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.018442493496123875,
+   "auc": 0.5434760161948644,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V68": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": -0.010302711155479668,
+   "auc": 0.5002553648635559,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V69": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.003192972443635308,
+   "auc": 0.6532934933959155,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V70": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.0031728460931436967,
+   "auc": 0.6543131158792214,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V71": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.04646921400426902,
+   "auc": 0.6471188617237027,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V72": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.04646921400426902,
+   "auc": 0.6492830259462514,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V73": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.055415086196008434,
+   "auc": 0.6600470783773968,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V74": {
+   "con_dato": 0.8489031268243025,
+   "con_dato_tarjeta_nueva": 0.7083263443926331,
+   "rho_futuros": 0.05540635608489009,
+   "auc": 0.6672420329107873,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V75": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": -0.039343999634262695,
+   "auc": 0.5686618760983448,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V76": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": -0.03348252731463791,
+   "auc": 0.56688843893434,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V77": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.0240306923617332,
+   "auc": 0.578568362802126,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V78": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.03158126780492593,
+   "auc": 0.5973866258310885,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V79": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.06214694597447147,
+   "auc": 0.6719608613718239,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V80": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.03391891105968241,
+   "auc": 0.6598865648415497,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V81": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.03409679454968066,
+   "auc": 0.6619724657174291,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V82": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": -0.03225008708494626,
+   "auc": 0.5513552060181367,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V83": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": -0.02586144745074783,
+   "auc": 0.5693714095367477,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V84": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.03391692517335228,
+   "auc": 0.6563209950742092,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V85": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.03424233433797617,
+   "auc": 0.6583759239277923,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V86": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.001295292803987474,
+   "auc": 0.597979819448494,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V87": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.01608450321040102,
+   "auc": 0.6127332401215516,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V88": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.010136494790985396,
+   "auc": 0.5001634054090798,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V89": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": -0.012178875536456378,
+   "auc": 0.5004273351024409,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V90": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.011381859054209137,
+   "auc": 0.6577296778643356,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V91": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.012523527392572786,
+   "auc": 0.6584061804608723,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V92": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.04049472181603731,
+   "auc": 0.6660805695527198,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V93": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.04051324957097146,
+   "auc": 0.6674041857206309,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V94": {
+   "con_dato": 0.8349503789724564,
+   "con_dato_tarjeta_nueva": 0.6968281391526049,
+   "rho_futuros": 0.05999853501232419,
+   "auc": 0.6774728633744238,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V95": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.006084392229792916,
+   "auc": 0.5875576374670217,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V96": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.04519306950498561,
+   "auc": 0.5370478365767145,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V97": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.010424616060468022,
+   "auc": 0.5865335470218525,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V98": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0019278176847124882,
+   "auc": 0.5182574789269101,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V99": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.06362948014229423,
+   "auc": 0.5324319711289643,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V100": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.02576879670006986,
+   "auc": 0.5198797814552973,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V101": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.006631976875416041,
+   "auc": 0.5739882607464383,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V102": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.02050695265969224,
+   "auc": 0.5920074898017748,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V103": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.009903098822205077,
+   "auc": 0.5868000297543142,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V104": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.013390488294424225,
+   "auc": 0.5127933832083734,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V105": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0029250622041372067,
+   "auc": 0.517411078630374,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V106": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.010663888796535738,
+   "auc": 0.5168546769761068,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V107": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": null,
+   "auc": null,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V108": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.007668510793178548,
+   "auc": 0.5170394992376635,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V109": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.028352974725598192,
+   "auc": 0.5164945276654155,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V110": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.014106218409611149,
+   "auc": 0.5170205983806008,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V111": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.008784385543561087,
+   "auc": 0.5176094248563302,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V112": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.020024007560605017,
+   "auc": 0.5187434854423755,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V113": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.009143943211419007,
+   "auc": 0.5178609970363511,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V114": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.011097514876967363,
+   "auc": 0.5202849607542409,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V115": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.04416414923658593,
+   "auc": 0.5215313568926399,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V116": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.019114985998179467,
+   "auc": 0.5213378963066082,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V117": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.002965293950153144,
+   "auc": 0.503984764177792,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V118": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.007278051134923853,
+   "auc": 0.5039361879561577,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V119": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.004986023901880281,
+   "auc": 0.5040279858558943,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V120": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.0032226339160053292,
+   "auc": 0.5024415826253712,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V121": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.016459323852819518,
+   "auc": 0.5024017478253525,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V122": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.007801109041890752,
+   "auc": 0.502401382532659,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V123": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.006162870130326828,
+   "auc": 0.5414495177143152,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V124": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.044685727399713944,
+   "auc": 0.537446189629003,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V125": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.010333267437187495,
+   "auc": 0.542646541025846,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V126": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.006338344823470416,
+   "auc": 0.5857238034960276,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V127": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.044314201528618126,
+   "auc": 0.5371972698027515,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V128": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.010041737621177656,
+   "auc": 0.5843644505679351,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V129": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0019353656397420288,
+   "auc": 0.5185934820994249,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V130": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.06331115975906844,
+   "auc": 0.5271819499443858,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V131": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.02569444062255329,
+   "auc": 0.5218003142989981,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V132": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.006580847338344772,
+   "auc": 0.5733255073698014,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V133": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.0204705631571357,
+   "auc": 0.5910036776394222,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V134": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": 0.009862238183053972,
+   "auc": 0.5859982313017579,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V135": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0134656282354242,
+   "auc": 0.5127225274719628,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V136": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0030559452074474676,
+   "auc": 0.5174550761915271,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V137": {
+   "con_dato": 1.0,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.010740540741619746,
+   "auc": 0.5168324887416895,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V138": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.011766577980675456,
+   "auc": 0.5226181696492282,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V139": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.01954549604475907,
+   "auc": 0.6720282877955204,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V140": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.020117412969102185,
+   "auc": 0.69568472786973,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V141": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.0147396517555117,
+   "auc": 0.5431337730039355,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V142": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.015242036683854505,
+   "auc": 0.5439229039561245,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V143": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.004162768190292331,
+   "auc": 0.5294746480521382,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V144": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.009779713090942149,
+   "auc": 0.5481624412836308,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V145": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.006701296923084176,
+   "auc": 0.5638469992317909,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V146": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.01138823689203855,
+   "auc": 0.6345222704698267,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V147": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.0139931187623611,
+   "auc": 0.6514081534792346,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V148": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.013626280597471632,
+   "auc": 0.6473880719028671,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V149": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.014452134943544066,
+   "auc": 0.6692415010602872,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V150": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.003286770205991026,
+   "auc": 0.592280848472703,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V151": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.016249353931678718,
+   "auc": 0.5251903150778007,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V152": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.010471330559957491,
+   "auc": 0.5615527456406066,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V153": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.011469079324021756,
+   "auc": 0.6289161170200217,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V154": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.011308497559381379,
+   "auc": 0.6384383349367857,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V155": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.013340562609656707,
+   "auc": 0.6498297076391366,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V156": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.014246493641744585,
+   "auc": 0.6712540643954868,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V157": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.01856804102352498,
+   "auc": 0.6635894950631653,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V158": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.01961248977583585,
+   "auc": 0.6880443475443823,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V159": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.01207285848680238,
+   "auc": 0.5530397041893199,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V160": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.0035597938318460195,
+   "auc": 0.5237259940528619,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V161": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.014753667685355864,
+   "auc": 0.5434570181345437,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V162": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.015982170903199415,
+   "auc": 0.544832950747036,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V163": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": 0.015256391254312959,
+   "auc": 0.5443325171258754,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V164": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.0039991953216122035,
+   "auc": 0.5328416293598313,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V165": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.0017785850267923362,
+   "auc": 0.5492440650658302,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V166": {
+   "con_dato": 0.1573833290716019,
+   "con_dato_tarjeta_nueva": 0.30138548760441475,
+   "rho_futuros": -0.009703866460448643,
+   "auc": 0.5506406101574093,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V167": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.039306403452317853,
+   "auc": 0.6746354427683956,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V168": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.042646929046523036,
+   "auc": 0.687918725522336,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V169": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.03242985353031509,
+   "auc": 0.5129263149183354,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V170": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.029629902339510312,
+   "auc": 0.6646545259310798,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V171": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.0321777771397292,
+   "auc": 0.6758915055624192,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V172": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.02737809614562851,
+   "auc": 0.5013312922083343,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V173": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.025042858110628848,
+   "auc": 0.5076613709735225,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V174": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.03901654539347331,
+   "auc": 0.5166467769031302,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V175": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.03970642222161114,
+   "auc": 0.517180744310347,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V176": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.041724852403540416,
+   "auc": 0.6457233629707707,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V177": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.04043710322749831,
+   "auc": 0.6543307397999631,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V178": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.039368497620742876,
+   "auc": 0.6707586494208521,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V179": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.039421023243127344,
+   "auc": 0.6670495009733599,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V180": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.014009485913144975,
+   "auc": 0.5677853427942315,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V181": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.01154369576387433,
+   "auc": 0.5575708682323524,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V182": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.013425726789565554,
+   "auc": 0.5674864576109033,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V183": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.011214780774446868,
+   "auc": 0.5657530432869264,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V184": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.010037144901118806,
+   "auc": 0.563164599095893,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V185": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.009548589438085056,
+   "auc": 0.5663960920397529,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V186": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.032039503716597244,
+   "auc": 0.6406467463270179,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V187": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.03684500735771127,
+   "auc": 0.6662812045286418,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V188": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.017629078440057892,
+   "auc": 0.6346604354779583,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V189": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.022122689049370238,
+   "auc": 0.6465702160871902,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V190": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.04528686571399573,
+   "auc": 0.6674795147923137,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V191": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": -0.007794417780991739,
+   "auc": 0.5447674002487628,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V192": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": -0.004485981880484348,
+   "auc": 0.5572763126943729,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V193": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": -0.006395386835314256,
+   "auc": 0.5508598076185584,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V194": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": -0.010753261094019615,
+   "auc": 0.5468622194447712,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V195": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": -0.009452742767745085,
+   "auc": 0.552417545088197,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V196": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": -0.005889486167066637,
+   "auc": 0.5491533530158731,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V197": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": -0.01008499656130148,
+   "auc": 0.5521603457496057,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V198": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": -0.007644104280728035,
+   "auc": 0.557347419639295,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V199": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.039675002824303224,
+   "auc": 0.6876562281203158,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V200": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.028656623718654912,
+   "auc": 0.676131494719257,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V201": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.03186358472905255,
+   "auc": 0.686285242519826,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V202": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.0378499777538572,
+   "auc": 0.6698826444917436,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V203": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.04282621386260097,
+   "auc": 0.6833414920752405,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V204": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.04123353812831336,
+   "auc": 0.6835938118245103,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V205": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.02734479048651649,
+   "auc": 0.5010819716769207,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V206": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.024998408839271003,
+   "auc": 0.5076393926897315,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V207": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.033972196754122316,
+   "auc": 0.5070947661766549,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V208": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.03882410949847072,
+   "auc": 0.5171417448742361,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V209": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.03828337235605965,
+   "auc": 0.5158998372508392,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V210": {
+   "con_dato": 0.25754447076532655,
+   "con_dato_tarjeta_nueva": 0.3743919621590795,
+   "rho_futuros": 0.03950792639217509,
+   "auc": 0.5177841978343807,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V211": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.03972089256410017,
+   "auc": 0.6522064536234011,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V212": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.038802197770243366,
+   "auc": 0.6692728016100027,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V213": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.038817197037486255,
+   "auc": 0.6651755005496442,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V214": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.011169245364347756,
+   "auc": 0.5572872874538297,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V215": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.012983476178840464,
+   "auc": 0.567387087744785,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V216": {
+   "con_dato": 0.25751793545647966,
+   "con_dato_tarjeta_nueva": 0.37445066926096143,
+   "rho_futuros": 0.010827679343728707,
+   "auc": 0.5655750155446674,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V217": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04542651589391708,
+   "auc": 0.7164741102359479,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V218": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04541424054473932,
+   "auc": 0.739050082752577,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V219": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.044517480875253895,
+   "auc": 0.7346929185868989,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V220": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.03207276701471721,
+   "auc": 0.5153232481882088,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V221": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.002099411626829896,
+   "auc": 0.5880513564410282,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V222": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.003227562348028546,
+   "auc": 0.6059113045843763,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V223": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.03327521064224525,
+   "auc": 0.5035281120873973,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V224": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.023516878321242024,
+   "auc": 0.5303652054517752,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V225": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.02574591437147231,
+   "auc": 0.5230829997541048,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V226": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.005412959246639255,
+   "auc": 0.5203149346310134,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V227": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.023717649367551812,
+   "auc": 0.5291781747531109,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V228": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.047569403580938384,
+   "auc": 0.6787277099777276,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V229": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04743491200441287,
+   "auc": 0.7109908491063434,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V230": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04689828006508781,
+   "auc": 0.7013596181309133,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V231": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.045121531659022024,
+   "auc": 0.688356367593395,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V232": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.0484974855354565,
+   "auc": 0.7115527993190419,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V233": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.0470239275405303,
+   "auc": 0.7020133605326754,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V234": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.01362588226594852,
+   "auc": 0.5883556075426568,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V235": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.012530318018167645,
+   "auc": 0.5715923114911611,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V236": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.018247720395619338,
+   "auc": 0.5982725060059597,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V237": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.014276907013618478,
+   "auc": 0.5862749481704711,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V238": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.013430386256890796,
+   "auc": 0.5662360554382132,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V239": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.012871270323517724,
+   "auc": 0.5752382852966892,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V240": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.0017999484897126636,
+   "auc": 0.5004812687623317,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V241": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.00627532754241903,
+   "auc": 0.5000197512861618,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V242": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04003781516443962,
+   "auc": 0.676805626084133,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V243": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.03742131439102236,
+   "auc": 0.6983119911640205,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V244": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04284614176421067,
+   "auc": 0.6794388923742128,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V245": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": -0.008219514307149135,
+   "auc": 0.5666673779664688,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V246": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.0524893025207281,
+   "auc": 0.7034678809814569,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V247": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.00794796223554637,
+   "auc": 0.560150030108236,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V248": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.0013989548512280765,
+   "auc": 0.5792771839686509,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V249": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.0026548873819093725,
+   "auc": 0.570516566624312,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V250": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": -0.02343483241644869,
+   "auc": 0.5021706200320523,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V251": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": -0.022879812782414174,
+   "auc": 0.5059796469152726,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V252": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.005955335868161291,
+   "auc": 0.5601856393489428,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V253": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.006245495396238419,
+   "auc": 0.574766976968733,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V254": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.004630670250691585,
+   "auc": 0.56896941912622,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V255": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": -0.02199328743503046,
+   "auc": 0.5033276195059968,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V256": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": -0.02116323357206674,
+   "auc": 0.5105517828382976,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V257": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.045742023848374815,
+   "auc": 0.7251844362136216,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V258": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04422622825373701,
+   "auc": 0.7431497602135033,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V259": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.00031320720021090165,
+   "auc": 0.5927928142653236,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V260": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.019473510111884928,
+   "auc": 0.5559421522715317,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V261": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.009890091053358124,
+   "auc": 0.5969535007163788,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V262": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": -0.016142754002841517,
+   "auc": 0.5834868142070133,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V263": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.043775526914933915,
+   "auc": 0.7102175658389085,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V264": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04331520136200581,
+   "auc": 0.7323807405722285,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V265": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04270785257596121,
+   "auc": 0.7275557012610666,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V266": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.03325733903706751,
+   "auc": 0.5035580448637771,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V267": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.023219830531572658,
+   "auc": 0.5308036014697426,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V268": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.025627043656079568,
+   "auc": 0.5232391083766317,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V269": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.004412602952665289,
+   "auc": 0.5015521939758522,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V270": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.023313883547732325,
+   "auc": 0.5273982685276372,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V271": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.025498544456349817,
+   "auc": 0.5301077174485013,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V272": {
+   "con_dato": 0.2612955985159525,
+   "con_dato_tarjeta_nueva": 0.38289610520312656,
+   "rho_futuros": 0.023521328191566743,
+   "auc": 0.5294920101252345,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V273": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.04440669159895427,
+   "auc": 0.6859866764148296,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V274": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.0475939891561472,
+   "auc": 0.7093085186370893,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V275": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.046213995635380416,
+   "auc": 0.6996219659144517,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V276": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.012127384541475633,
+   "auc": 0.5712802098533984,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V277": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.01772575452098192,
+   "auc": 0.5972657677164691,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V278": {
+   "con_dato": 0.24365203043358694,
+   "con_dato_tarjeta_nueva": 0.3661394209802409,
+   "rho_futuros": 0.013892304193467308,
+   "auc": 0.5857493059640673,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V279": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.007369477396387733,
+   "auc": 0.5834503150471873,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V280": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.007477417105562019,
+   "auc": 0.5952766551420743,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V281": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0005403923599584997,
+   "auc": 0.5415332256865119,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V282": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0065694136480994635,
+   "auc": 0.6322717432091729,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V283": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.00653247570267756,
+   "auc": 0.642731558460386,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V284": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0008357236242180071,
+   "auc": 0.5281470278533458,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V285": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0010837586874393025,
+   "auc": 0.520656132106919,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V286": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.00013645124597391276,
+   "auc": 0.5030271448893263,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V287": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0010837586874393025,
+   "auc": 0.5402049440849115,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V288": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0008357236242180071,
+   "auc": 0.5338517745874604,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V289": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0005399864857491689,
+   "auc": 0.5373701400042928,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V290": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0074093152115073235,
+   "auc": 0.5457184837123091,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V291": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.007517670024437946,
+   "auc": 0.5587358221907451,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V292": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.007517670024437946,
+   "auc": 0.5659611872852471,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V293": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.00579308571916374,
+   "auc": 0.5671190699384232,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V294": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.00579308571916374,
+   "auc": 0.605382814893575,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V295": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.00579308571916374,
+   "auc": 0.5925766500561295,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V296": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.004905072632510533,
+   "auc": 0.5223782991919752,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V297": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005417713729066486,
+   "auc": 0.5105006915602286,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V298": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005417713729066486,
+   "auc": 0.5230111002861444,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V299": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005417713729066486,
+   "auc": 0.518602432262094,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V300": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.004905072632510533,
+   "auc": 0.5135652698014828,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V301": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.004905072632510533,
+   "auc": 0.5179773394307887,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V302": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.09155755567817402,
+   "auc": 0.6523383592452804,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V303": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.09155755567817402,
+   "auc": 0.657487794726035,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V304": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.09155755567817402,
+   "auc": 0.6551736349638954,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V305": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": null,
+   "auc": 0.5000037506376084,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V306": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.007367328175695419,
+   "auc": 0.5839597503633432,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V307": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0074752227925529,
+   "auc": 0.5470705484893386,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V308": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0074752227925529,
+   "auc": 0.5949203927861325,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V309": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0008357230723882722,
+   "auc": 0.5289646905750112,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V310": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.001083775164775943,
+   "auc": 0.513693219150859,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V311": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.00013698135473780906,
+   "auc": 0.5030992119598817,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V312": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.001083775164775943,
+   "auc": 0.5431407104107,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V313": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.0008357230723882722,
+   "auc": 0.5359521195480473,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V314": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.000540085119077995,
+   "auc": 0.5343312573413559,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V315": {
+   "con_dato": 0.9993390295796325,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.000540085119077995,
+   "auc": 0.5389659281194786,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V316": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005789524114860552,
+   "auc": 0.567412604991458,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V317": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005789524114860552,
+   "auc": 0.6048288856968407,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V318": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005789524114860552,
+   "auc": 0.5924944644686048,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V319": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005418328989183406,
+   "auc": 0.5105718754829778,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V320": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005418328989183406,
+   "auc": 0.5230889825835401,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V321": {
+   "con_dato": 0.9999710523903489,
+   "con_dato_tarjeta_nueva": 1.0,
+   "rho_futuros": -0.005418328989183406,
+   "auc": 0.5187455245594245,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V322": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.02049289862738097,
+   "auc": 0.5689323730075969,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V323": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.024520788642930818,
+   "auc": 0.5829631912522216,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V324": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.020091845024567675,
+   "auc": 0.5834522150286181,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V325": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.012090868486713416,
+   "auc": 0.5096804487870276,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V326": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.018498814127983033,
+   "auc": 0.5241445139646591,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V327": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.00880917194367624,
+   "auc": 0.5245085273228018,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V328": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.005211035876574919,
+   "auc": 0.5304043674470535,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V329": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.008738695035565439,
+   "auc": 0.5390469366997538,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V330": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.006005346010026206,
+   "auc": 0.5341197108991357,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V331": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.020530132645077092,
+   "auc": 0.5714946652500718,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V332": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.0243841468371929,
+   "auc": 0.5873169141077452,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V333": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.020109163476432716,
+   "auc": 0.5859584370772842,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V334": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.012123018896076228,
+   "auc": 0.5098851556117561,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V335": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.01844300200127488,
+   "auc": 0.5249145933263011,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V336": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.008804486110162987,
+   "auc": 0.5248705361197481,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V337": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.005292173878419833,
+   "auc": 0.5305093063694831,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V338": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.008780375942713213,
+   "auc": 0.5390070554226947,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  },
+  "V339": {
+   "con_dato": 0.15808530860564188,
+   "con_dato_tarjeta_nueva": 0.3024757623536516,
+   "rho_futuros": 0.006101724734217075,
+   "auc": 0.534075722716211,
+   "avanza_con_reloj": null,
+   "rho_atras": null,
+   "rho_adelante": null,
+   "rho_hora": null
+  }
+ },
+ "segundos": 31
+}

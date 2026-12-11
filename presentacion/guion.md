@@ -1,6 +1,6 @@
 # Guion: Qué pagos revisar
 
-Diecisiete láminas para 12 a 14 minutos, menos de un minuto cada una, y dieciocho de apéndice para preguntas. Cada
+Diecisiete láminas para 12 a 14 minutos, menos de un minuto cada una, y veintidós de apéndice para preguntas. Cada
 lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indica qué se ve y qué se dice.
 
 ## 1 · Qué pagos revisar
@@ -103,7 +103,7 @@ lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indi
 
 **Ver.** Fraude detenido acumulado día a día en los dos meses de prueba: modelo, logística, regla y revisión al azar; a la derecha, los tres pasos.
 
-**Decir.** Recomendamos adoptar el modelo para ordenar la lista de revisión. En los dos meses de prueba acumuló 438 mil dólares de fraude detenido; la logística, 372 mil; la regla, 301 mil; y revisar 60 pagos al azar, unos 20 mil. Son 137 mil dólares más que la regla, y la brecha se abre de forma pareja: el modelo gana en 54 de los 62 días. Tres pasos. Primero, adoptarlo con el cupo actual, desde la próxima noche y sin más personal. Segundo, confirmarlo con un piloto de un mes con días al azar, para medir el efectivo recuperado. Tercero, medir lo que cuesta una revisión: si cuesta 10 dólares, revisar cientos de pagos al día deja 112 mil dólares más de neto. Los límites están en el apéndice: medimos exposición, no efectivo; la etiqueta de Vesta se propaga a la cuenta; y los datos son de 2017 y 2018. Gracias.
+**Decir.** Recomendamos adoptar el modelo para ordenar la lista de revisión. En los dos meses de prueba acumuló 438 mil dólares de fraude detenido; la logística, 372 mil; la regla, 301 mil; y revisar 60 pagos al azar, unos 20 mil. Son 137 mil dólares más que la regla, y la brecha se abre de forma pareja: el modelo gana en 54 de los 62 días. Tres pasos. Primero, adoptarlo en su versión 2, que ya está implementada: usa las columnas de Vesta, se reentrena cada semana y en la prueba llevó 10.7% más que el modelo que acabamos de mostrar, con el mismo cupo y sin más personal. Segundo, confirmarlo con un piloto de un mes con días al azar, para medir el efectivo recuperado. Tercero, medir lo que cuesta una revisión: si cuesta 10 dólares, revisar cientos de pagos al día deja 112 mil dólares más de neto. Los límites están en el apéndice: medimos exposición, no efectivo; la etiqueta de Vesta se propaga a la cuenta; y los datos son de 2017 y 2018. Gracias.
 
 ## 18 · Las seis fases de CRISP-DM
 
@@ -127,7 +127,7 @@ lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indi
 
 **Ver.** Apéndice. Ventaja del modelo con IC 95% contra seis comparadores.
 
-**Decir.** Además de las tres hipótesis, el modelo supera al bosque y empata con el ensamble, que es más complejo. Las columnas opacas de Vesta darían más, pero no se puede saber cuándo se calculan y se excluyeron por diseño.
+**Decir.** Además de las tres hipótesis, el modelo supera al bosque y empata con el ensamble, que es más complejo. Las columnas opacas de Vesta darían más; se excluyeron por diseño, y la auditoría posterior no encontró información futura en ellas.
 
 ## 22 · La ventaja se mantiene en todos los escenarios
 
@@ -187,7 +187,7 @@ lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indi
 
 **Ver.** Apéndice. Dólares de XGBoost con cada conjunto de variables; rombos, la logística.
 
-**Decir.** Con el mismo XGBoost, el historial del cliente agrega 21 mil dólares. Las columnas opacas agregarían 71 mil, pero no se pueden fechar y se excluyeron antes de la prueba.
+**Decir.** Con el mismo XGBoost, el historial del cliente agrega 21 mil dólares. Las columnas opacas agregarían 71 mil; se excluyeron antes de la prueba porque no se sabía cuándo se calculan, y la auditoría posterior no encontró información futura.
 
 ## 32 · La penalización con más dólares no coincide con la de mayor AUC
 
@@ -207,13 +207,31 @@ lámina dice arriba del título en qué fase de CRISP-DM está. Cada bloque indi
 
 **Decir.** La validación deja de mejorar cerca de 600 árboles, el mismo número que fijó el protocolo; después, el entrenamiento sigue bajando y eso es sobreajuste.
 
-## 35 · Validación cruzada temporal para buscar variables nuevas
+## 35 · Ajustar los hiperparámetros sube en la confirmación, pero no en la prueba
+
+**Ver.** Apéndice. Ventaja de XGBoost, el bosque y la red ajustados sobre su versión del protocolo, en la búsqueda, en la confirmación y en los dos meses de prueba.
+
+**Decir.** Si preguntan por la optimización de hiperparámetros: el modelo final se ajustó después de la prueba, con un diseño registrado antes de correr. Optuna probó 60 combinaciones en tres ventanas del desarrollo; la mejor subió 3.4% ahí y 6% en quince días que no vio. En los dos meses de prueba, la ventaja fue de 0.1%: los hiperparámetros del protocolo ya estaban bien. Ajustar el bosque y la red tampoco cambia el orden. Como la semilla sola mueve el dinero 4 a 5%, repetimos la búsqueda promediando varias semillas, con las variables actuales y con las de Vesta: tampoco se confirma. La mejora está en las variables y en el proceso.
+
+## 36 · Las columnas de Vesta pasan la auditoría: +8–9% en la prueba
+
+**Ver.** Apéndice. Dólares del mismo XGBoost sin y con las columnas de Vesta en los cuatro bloques; a la derecha, la auditoría temporal.
+
+**Decir.** Las 367 columnas de Vesta se excluyeron porque no se sabía cuándo se calculan. Las auditamos sin tocar la prueba: en el primer pago de tarjetas nuevas, ninguna predice cuántos pagos hará el cliente después, ninguna separa el fraude sola y las D se comportan como relojes del pasado. Con ellas, el modelo lleva 8 a 9% más dinero en la prueba y gana en los cuatro bloques. Por eso son la base de la versión 2. En operación hace falta que Vesta las entregue al cierre de cada día.
+
+## 37 · La versión 2 lleva 9–13% más que el modelo oficial en la prueba
+
+**Ver.** Apéndice. Dólares del modelo oficial, de F4 con el protocolo y de la versión 2 en los cuatro bloques, con la ventaja de la versión 2 y su intervalo.
+
+**Decir.** La versión 2 es el modelo que entregamos, medido con reglas que registramos antes de correr. Usa las columnas de Vesta, promedia tres semillas y se reentrena cada semana, como promete el despliegue. Contra el modelo oficial lleva 13% más en el primer mes de prueba y 9% más en el segundo, con intervalos arriba de cero, y gana en los cuatro bloques. El reentrenamiento semanal es lo más consistente: también sube con las variables actuales. Ni el peso por recencia ni ajustar hiperparámetros pasaron sus reglas. Ya está implementada: un script la entrena cada semana con los pagos que ya tienen etiqueta, la guarda y arma la cola de cada noche. Como la prueba ya estaba abierta, su ventaja no es confirmatoria: la prueba congelada confirmó el modelo que presentamos.
+
+## 38 · Validación cruzada temporal para buscar variables nuevas
 
 **Ver.** Apéndice. Ventanas de búsqueda, días de confirmación y prueba, con su entrenamiento y margen.
 
 **Decir.** Tres ventanas de quince días eligen variables; los días 106 a 120 confirman; la prueba se lee una sola vez. Es el diseño detrás de la lámina 14.
 
-## 36 · La ventaja se repite en los cuatro pliegues
+## 39 · La ventaja se repite en los cuatro pliegues
 
 **Ver.** Apéndice. Ventaja del modelo en los cuatro bloques en el tiempo, los dos que lo eligieron y los dos de prueba, con su parte del oráculo y su lugar entre las políticas elegibles.
 

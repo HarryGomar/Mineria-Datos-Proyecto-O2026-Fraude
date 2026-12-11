@@ -21,6 +21,10 @@ entregables = [
     "ipykernel==7.4.0",
     "markdown==3.11.3",
 ]
+# Ajuste de hiperparámetros (scripts/13_hiperparametros.py y 14_hiperparametros_prueba.py)
+ajuste = [
+    "optuna==5.1.0",
+]
 
 [build-system]
 requires = ["setuptools>=68"]

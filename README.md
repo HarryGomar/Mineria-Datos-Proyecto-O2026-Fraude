@@ -28,6 +28,26 @@ Las tres hipótesis fijadas antes de la prueba se cumplen en los dos meses. Una 
 con validación cruzada temporal subió 6.1% en las ventanas de búsqueda y bajó 5.3% en los días de confirmación,
 así que el modelo congelado se mantiene.
 
+**Versión 2: el modelo que entregamos.** Con reglas registradas antes de correr, se agregan al modelo F4 (las 367
+columnas de Vesta, auditadas sin información futura), el promedio de tres semillas y el reentrenamiento semanal. En
+los mismos dos meses, entrenados en la misma corrida:
+
+| Miles de dólares | Días 121–151 | Días 152–182 |
+|---|---:|---:|
+| Modelo oficial: XGBoost F3 | 217.6 | 230.3 |
+| **Versión 2** | **245.3** | **250.7** |
+| Versión 2 contra el oficial (IC 95% pareado) | +12.7% [+4.8%, +21.3%] | +8.9% [+3.7%, +15.4%] |
+
+Son unos 48 mil dólares más con las mismas 60 revisiones diarias. El modelo oficial da aquí un poco más que en la
+tabla de arriba porque esta corrida fue en macOS y la publicada en Windows.
+
+- **Implementada.** [`scripts/19_modelo_final.py`](scripts/19_modelo_final.py) entrena la versión 2 cada semana
+  con los pagos que ya tienen etiqueta, la guarda y arma la cola de 60 de cada noche.
+- **Hiperparámetros.** Se buscaron tres veces con Optuna, y ninguna combinación mejoró fuera de los días que la
+  eligieron. Se quedan los del protocolo.
+- **No es confirmatoria.** La versión 2 se diseñó después de abrir la prueba; la prueba congelada confirmó el modelo
+  oficial ([`docs/anexo_version2.md`](docs/anexo_version2.md)).
+
 ## Entregables
 
 | Entregable | Archivo |
@@ -38,6 +58,10 @@ así que el modelo congelado se mantiene.
 | Guion de la presentación (10–15 min) | [`presentacion/guion.md`](presentacion/guion.md) |
 | Mapa de requisitos | [`docs/mapa_requisitos.md`](docs/mapa_requisitos.md) |
 | Protocolo congelado | [`docs/protocolo.md`](docs/protocolo.md) |
+| Ajuste de hiperparámetros (diseño registrado antes de correr y resultado) | [`docs/anexo_hiperparametros.md`](docs/anexo_hiperparametros.md) |
+| Auditoría temporal de las columnas de Vesta | [`docs/anexo_columnas_vesta.md`](docs/anexo_columnas_vesta.md) |
+| Versión 2: semillas, recencia, reentrenamiento semanal e hiperparámetros con semillas promediadas (diseño registrado antes de correr y resultado) | [`docs/anexo_version2.md`](docs/anexo_version2.md) |
+| Modelo final en operación (versión 2): entrenamiento semanal y cola de cada noche | [`scripts/19_modelo_final.py`](scripts/19_modelo_final.py) y [`resultados/modelo_final.json`](resultados/modelo_final.json) |
 
 La presentación HTML es un solo archivo: hay que descargarlo y abrirlo en el navegador. Las flechas avanzan,
 `N` muestra las notas, `O` la vista general y `F` la pantalla completa.
@@ -48,11 +72,12 @@ La presentación HTML es un solo archivo: hay que descargarlo y abrirlo en el na
 datos/fuente.json        dirección y huella SHA-256 de la copia pública de los datos
 docs/                    criterio de selección, protocolo congelado, diseño del anexo, mapa de requisitos
 src/revisar/             datos y variables, políticas, evaluación, figuras y presentación
-scripts/                 00 a 09: descarga, exploración, desarrollo, prueba, anexo y entregables
+scripts/                 00 a 19: descarga, exploración, desarrollo, prueba, anexos, versión 2, modelo final y entregables
 resultados/              resultados de cada paso (JSON y CSV)
 notebooks/               cuaderno ejecutado
 reporte/                 reporte en Markdown, HTML y PDF, con sus figuras en SVG
 presentacion/            presentación HTML y PDF, guion y marco (estilos, navegación, fuentes OFL)
+modelos/                 modelo final que guarda 19_modelo_final.py (no va al repositorio)
 ```
 
 ## Reproducir
@@ -60,7 +85,7 @@ presentacion/            presentación HTML y PDF, guion y marco (estilos, naveg
 Python 3.12.
 
 ```text
-pip install -e ".[entregables]"
+pip install -e ".[entregables,ajuste]"
 python scripts/00_descargar.py        # descarga OpenML 46858 (78 MB) y verifica la huella
 python scripts/01_exploracion.py      # días 1-120
 python scripts/01b_eda.py             # días 1-120: análisis exploratorio de la presentación
@@ -71,6 +96,15 @@ python scripts/04b_lecciones.py
 python scripts/04c_curvas_curso.py
 python scripts/06_variables.py        # anexo: búsqueda de variables con validación temporal
 python scripts/07_anexo_prueba.py     # anexo: lectura posterior de la prueba
+python scripts/13_hiperparametros.py  # anexo: ajuste de hiperparámetros con validación temporal (días 1-120)
+python scripts/14_hiperparametros_prueba.py  # anexo: lectura posterior de la prueba con los hiperparámetros ajustados
+python scripts/15_auditoria_vesta.py  # anexo: ¿las columnas de Vesta usan información futura? (días 1-120)
+python scripts/16_proceso.py --conjunto F3   # versión 2: semillas, recencia y reentrenamiento semanal
+python scripts/16_proceso.py --conjunto F4
+python scripts/17_hiperparametros_semillas.py --conjunto F3   # versión 2: hiperparámetros con semillas promediadas
+python scripts/17_hiperparametros_semillas.py --conjunto F4
+python scripts/18_version2.py         # versión 2 contra el modelo oficial
+python scripts/19_modelo_final.py     # modelo final: entrena la versión 2, la guarda y arma la cola de cada noche
 python scripts/05_presentacion.py --pdf
 python scripts/08_cuaderno.py         # cuaderno: CRISP-DM fase por fase; reentrena el modelo final y recalcula la prueba
 python scripts/09_reporte.py --pdf
@@ -78,8 +112,8 @@ python scripts/09_reporte.py --pdf
 
 Los datos crudos y procesados no están en el repositorio. Por omisión van a `datos/crudos` y
 `datos/procesados`; otras rutas se indican con las variables `REVISAR_CRUDOS` y `REVISAR_PROCESADOS` o con un
-`config_local.json` (`{"crudos": "...", "procesados": "..."}`). Los scripts 02, 03 y 06 entrenan muchos modelos
-y son los más lentos. Las figuras de la presentación salen de los resultados guardados; el cuaderno y el reporte
+`config_local.json` (`{"crudos": "...", "procesados": "..."}`). Los scripts 02, 03, 06, 13, 16 y 17 entrenan muchos
+modelos y son los más lentos (16 a 18 suman unas 6 horas en una laptop con 8 GB). Las figuras de la presentación salen de los resultados guardados; el cuaderno y el reporte
 reutilizan esas mismas figuras.
 
 Diagnósticos posteriores a la prueba, que no cambian el veredicto:
